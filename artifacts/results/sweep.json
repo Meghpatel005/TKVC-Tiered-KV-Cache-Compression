@@ -1,0 +1,5777 @@
+{
+  "schema_version": 1,
+  "config": {
+    "seq_lengths": [
+      512,
+      2048,
+      8192
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "heads": 8,
+    "head_dim": 128,
+    "batch_size": 1,
+    "dtype": "float16",
+    "device": "cpu",
+    "threads": 1,
+    "warmup": 2,
+    "repeats": 5,
+    "tiered": {
+      "recent_bits": 4,
+      "mid_bits": 3,
+      "old_bits": 2,
+      "windows": [
+        256,
+        1024,
+        4096
+      ]
+    },
+    "distributions": [
+      "gaussian",
+      "channel_outliers"
+    ],
+    "outlier_channel_count": 4,
+    "outlier_scale": 20,
+    "spread": "sample standard deviation across seed-level measurements",
+    "seed_timing": "median of repeats",
+    "method_order": "seeded shuffle"
+  },
+  "environment": {
+    "python": "3.14.2 (main, Dec  5 2025, 16:49:16) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M4",
+    "pip_freeze": "black==26.12.0\nclick==8.5.1\ncontourpy==1.4.0\ncoverage==7.18.0\ncycler==0.12.1\nfilelock==4.3.3\nfonttools==4.69.1\nfsspec==2026.9.0\niniconfig==2.3.1\nJinja2==3.1.6\nkiwisolver==1.5.1\n-e git+https://github.com/AmSach/kvquant@fb12327ac5a8152bfe4f2df5e5b2d7c49c7b5bc1#egg=kvquant\nMarkupSafe==3.0.4\nmatplotlib==3.11.2\nmpmath==1.3.0\nmypy_extensions==1.2.0\nnetworkx==3.7\nnumpy==2.5.5\npackaging==26.4\npathspec==1.1.1\npillow==13.0.0\nplatformdirs==4.14.9\npluggy==1.7.0\npsutil==7.2.2\nPygments==2.21.0\npyparsing==3.3.3\npytest==9.2.0\npytest-cov==7.1.0\npython-dateutil==4.0.0\npytokens==0.4.1\nruff==0.17.6\nsetuptools==84.2.1\nsympy==1.14.0\ntorch==2.15.0\ntyping_extensions==4.16.0\ntzdata==2026.6\n"
+  },
+  "baselines": {
+    "fp16": "Uncompressed fp16 control; timed encode/decode each perform a clone.",
+    "flat_int8": "8-bit affine, one scale and offset per tensor, signed int8 code storage.",
+    "flat_4bit": "4-bit affine, one scale and offset per tensor, uint8 code storage.",
+    "blockwise_4bit": "Upstream blockwise affine, block size 128, uint8 code storage.",
+    "upstream_adaptive": "Upstream 4/3/2 allocation, averaged/rounded to a uniform bit depth; per-last-dimension scales. Not a true per-token tiered implementation."
+  },
+  "accounting": "Account for one tensor (or a tuple of tensors sharing metadata) on CPU.\n\nOriginal bytes are numel * element_size. Logical bytes assume dense bit\npacking, including padding elements present in quantized, plus metadata.\nActual bytes count unique backing storages and Python tensor wrappers.\nMetadata counts unique tensor storages, wrappers, containers, and scalar\nobjects using sys.getsizeof. Shared references/storage are counted once.\nThis is an attributed object footprint, not RSS: allocator bookkeeping,\nfragmentation, transient work buffers and opaque C++ headers are excluded.\nCompression ratios are original/representation (higher is smaller);\nbyte ratios are representation/original (lower is smaller).\n",
+  "runs": [
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "flat_4bit",
+      "seed": 0,
+      "outlier_channels": [],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 262784,
+      "actual_stored_bytes": 525000,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 262144,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.990258158792012,
+      "actual_compression_ratio": 1.997287619047619,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.2506103515625,
+      "actual_byte_ratio": 0.5006790161132812,
+      "relative_l2_error": 0.17793164027711847,
+      "max_absolute_error": 0.30859375,
+      "effective_bits": 4,
+      "quantize_ms": 0.362666,
+      "dequantize_ms": 0.166417,
+      "quantize_samples_ms": [
+        0.366458,
+        0.362666,
+        0.359542,
+        0.368333,
+        0.357833
+      ],
+      "dequantize_samples_ms": [
+        0.166417,
+        0.15925,
+        0.169625,
+        0.169417,
+        0.154041
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "flat_int8",
+      "seed": 0,
+      "outlier_channels": [],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 524928,
+      "actual_stored_bytes": 525000,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 524288,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.9975615703486955,
+      "actual_compression_ratio": 1.997287619047619,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.5006103515625,
+      "actual_byte_ratio": 0.5006790161132812,
+      "relative_l2_error": 0.010458479589701124,
+      "max_absolute_error": 0.0185546875,
+      "effective_bits": 8,
+      "quantize_ms": 0.430458,
+      "dequantize_ms": 0.176334,
+      "quantize_samples_ms": [
+        0.431333,
+        0.418167,
+        0.44475,
+        0.430458,
+        0.424209
+      ],
+      "dequantize_samples_ms": [
+        0.165125,
+        0.17825,
+        0.167625,
+        0.176334,
+        0.184458
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "upstream_adaptive",
+      "seed": 0,
+      "outlier_channels": [],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 297117,
+      "actual_stored_bytes": 559333,
+      "metadata_bytes": 34973,
+      "logical_payload_bytes": 262144,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.5291686440021945,
+      "actual_compression_ratio": 1.8746900325923912,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.2833528518676758,
+      "actual_byte_ratio": 0.533421516418457,
+      "relative_l2_error": 0.099763040882104,
+      "max_absolute_error": 0.2587890625,
+      "effective_bits": 4,
+      "quantize_ms": 0.472958,
+      "dequantize_ms": 0.174208,
+      "quantize_samples_ms": [
+        0.473375,
+        0.475,
+        0.472958,
+        0.470084,
+        0.4685
+      ],
+      "dequantize_samples_ms": [
+        0.174584,
+        0.167125,
+        0.181416,
+        0.174208,
+        0.168708
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "blockwise_4bit",
+      "seed": 0,
+      "outlier_channels": [],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 296043,
+      "actual_stored_bytes": 558259,
+      "metadata_bytes": 33899,
+      "logical_payload_bytes": 262144,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.5419719432649988,
+      "actual_compression_ratio": 1.878296632924861,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28232860565185547,
+      "actual_byte_ratio": 0.5323972702026367,
+      "relative_l2_error": 0.099763040882104,
+      "max_absolute_error": 0.2587890625,
+      "effective_bits": 4,
+      "quantize_ms": 0.846541,
+      "dequantize_ms": 0.176833,
+      "quantize_samples_ms": [
+        0.846541,
+        0.850916,
+        0.8455,
+        0.837875,
+        0.856291
+      ],
+      "dequantize_samples_ms": [
+        0.178584,
+        0.172083,
+        0.178,
+        0.176833,
+        0.17475
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "fp16",
+      "seed": 0,
+      "outlier_channels": [],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 1048576,
+      "actual_stored_bytes": 1048648,
+      "metadata_bytes": 0,
+      "logical_payload_bytes": 1048576,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.0,
+      "actual_compression_ratio": 0.9999313401637155,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 1.0,
+      "actual_byte_ratio": 1.0000686645507812,
+      "relative_l2_error": 0.0,
+      "max_absolute_error": 0.0,
+      "effective_bits": 16,
+      "quantize_ms": 0.028167,
+      "dequantize_ms": 0.028542,
+      "quantize_samples_ms": [
+        0.028375,
+        0.028125,
+        0.028167,
+        0.028208,
+        0.028083
+      ],
+      "dequantize_samples_ms": [
+        0.028625,
+        0.028709,
+        0.028542,
+        0.026292,
+        0.025875
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "blockwise_4bit",
+      "seed": 1,
+      "outlier_channels": [],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 296043,
+      "actual_stored_bytes": 558259,
+      "metadata_bytes": 33899,
+      "logical_payload_bytes": 262144,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.5419719432649988,
+      "actual_compression_ratio": 1.878296632924861,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28232860565185547,
+      "actual_byte_ratio": 0.5323972702026367,
+      "relative_l2_error": 0.09971509527803865,
+      "max_absolute_error": 0.260986328125,
+      "effective_bits": 4,
+      "quantize_ms": 0.852083,
+      "dequantize_ms": 0.176291,
+      "quantize_samples_ms": [
+        0.881917,
+        0.836375,
+        0.849083,
+        0.854709,
+        0.852083
+      ],
+      "dequantize_samples_ms": [
+        0.176291,
+        0.175459,
+        0.178041,
+        0.177541,
+        0.174792
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "flat_4bit",
+      "seed": 1,
+      "outlier_channels": [],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 262784,
+      "actual_stored_bytes": 525000,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 262144,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.990258158792012,
+      "actual_compression_ratio": 1.997287619047619,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.2506103515625,
+      "actual_byte_ratio": 0.5006790161132812,
+      "relative_l2_error": 0.19151771387932087,
+      "max_absolute_error": 0.332275390625,
+      "effective_bits": 4,
+      "quantize_ms": 0.386333,
+      "dequantize_ms": 0.169375,
+      "quantize_samples_ms": [
+        0.383833,
+        0.383083,
+        0.394666,
+        0.386333,
+        0.390417
+      ],
+      "dequantize_samples_ms": [
+        0.168792,
+        0.169375,
+        0.169583,
+        0.16925,
+        0.169417
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "upstream_adaptive",
+      "seed": 1,
+      "outlier_channels": [],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 297061,
+      "actual_stored_bytes": 559277,
+      "metadata_bytes": 34917,
+      "logical_payload_bytes": 262144,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.52983393983054,
+      "actual_compression_ratio": 1.874877743944414,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28329944610595703,
+      "actual_byte_ratio": 0.5333681106567383,
+      "relative_l2_error": 0.09971509527803865,
+      "max_absolute_error": 0.260986328125,
+      "effective_bits": 4,
+      "quantize_ms": 0.463459,
+      "dequantize_ms": 0.169958,
+      "quantize_samples_ms": [
+        0.463625,
+        0.4635,
+        0.463459,
+        0.461625,
+        0.461333
+      ],
+      "dequantize_samples_ms": [
+        0.1705,
+        0.17,
+        0.169958,
+        0.169375,
+        0.169416
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "flat_int8",
+      "seed": 1,
+      "outlier_channels": [],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 524928,
+      "actual_stored_bytes": 525000,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 524288,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.9975615703486955,
+      "actual_compression_ratio": 1.997287619047619,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.5006103515625,
+      "actual_byte_ratio": 0.5006790161132812,
+      "relative_l2_error": 0.011271018752628653,
+      "max_absolute_error": 0.019561767578125,
+      "effective_bits": 8,
+      "quantize_ms": 0.453584,
+      "dequantize_ms": 0.168542,
+      "quantize_samples_ms": [
+        0.453584,
+        0.456208,
+        0.457791,
+        0.45225,
+        0.440791
+      ],
+      "dequantize_samples_ms": [
+        0.168542,
+        0.169334,
+        0.169208,
+        0.168458,
+        0.168541
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "fp16",
+      "seed": 1,
+      "outlier_channels": [],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 1048576,
+      "actual_stored_bytes": 1048648,
+      "metadata_bytes": 0,
+      "logical_payload_bytes": 1048576,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.0,
+      "actual_compression_ratio": 0.9999313401637155,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 1.0,
+      "actual_byte_ratio": 1.0000686645507812,
+      "relative_l2_error": 0.0,
+      "max_absolute_error": 0.0,
+      "effective_bits": 16,
+      "quantize_ms": 0.028542,
+      "dequantize_ms": 0.028542,
+      "quantize_samples_ms": [
+        0.028708,
+        0.028666,
+        0.028542,
+        0.028542,
+        0.0285
+      ],
+      "dequantize_samples_ms": [
+        0.028583,
+        0.028541,
+        0.028542,
+        0.028542,
+        0.028417
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "flat_int8",
+      "seed": 2,
+      "outlier_channels": [],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 524928,
+      "actual_stored_bytes": 525000,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 524288,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.9975615703486955,
+      "actual_compression_ratio": 1.997287619047619,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.5006103515625,
+      "actual_byte_ratio": 0.5006790161132812,
+      "relative_l2_error": 0.010454149085739755,
+      "max_absolute_error": 0.01953125,
+      "effective_bits": 8,
+      "quantize_ms": 0.451625,
+      "dequantize_ms": 0.168875,
+      "quantize_samples_ms": [
+        0.45875,
+        0.451625,
+        0.440834,
+        0.465208,
+        0.447292
+      ],
+      "dequantize_samples_ms": [
+        0.168875,
+        0.169583,
+        0.169291,
+        0.168167,
+        0.168333
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "blockwise_4bit",
+      "seed": 2,
+      "outlier_channels": [],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 296043,
+      "actual_stored_bytes": 558259,
+      "metadata_bytes": 33899,
+      "logical_payload_bytes": 262144,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.5419719432649988,
+      "actual_compression_ratio": 1.878296632924861,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28232860565185547,
+      "actual_byte_ratio": 0.5323972702026367,
+      "relative_l2_error": 0.09956193129601358,
+      "max_absolute_error": 0.2705078125,
+      "effective_bits": 4,
+      "quantize_ms": 0.851667,
+      "dequantize_ms": 0.174708,
+      "quantize_samples_ms": [
+        0.900166,
+        0.845625,
+        0.857583,
+        0.851667,
+        0.838958
+      ],
+      "dequantize_samples_ms": [
+        0.178167,
+        0.174667,
+        0.174791,
+        0.174167,
+        0.174708
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "upstream_adaptive",
+      "seed": 2,
+      "outlier_channels": [],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 297013,
+      "actual_stored_bytes": 559229,
+      "metadata_bytes": 34869,
+      "logical_payload_bytes": 262144,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.5304043930737037,
+      "actual_compression_ratio": 1.8750386693107832,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28325366973876953,
+      "actual_byte_ratio": 0.5333223342895508,
+      "relative_l2_error": 0.09956193129601358,
+      "max_absolute_error": 0.2705078125,
+      "effective_bits": 4,
+      "quantize_ms": 0.462,
+      "dequantize_ms": 0.169375,
+      "quantize_samples_ms": [
+        0.462916,
+        0.461916,
+        0.462,
+        0.469042,
+        0.461208
+      ],
+      "dequantize_samples_ms": [
+        0.170167,
+        0.169542,
+        0.169125,
+        0.169375,
+        0.169208
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "fp16",
+      "seed": 2,
+      "outlier_channels": [],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 1048576,
+      "actual_stored_bytes": 1048648,
+      "metadata_bytes": 0,
+      "logical_payload_bytes": 1048576,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.0,
+      "actual_compression_ratio": 0.9999313401637155,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 1.0,
+      "actual_byte_ratio": 1.0000686645507812,
+      "relative_l2_error": 0.0,
+      "max_absolute_error": 0.0,
+      "effective_bits": 16,
+      "quantize_ms": 0.028542,
+      "dequantize_ms": 0.0285,
+      "quantize_samples_ms": [
+        0.028625,
+        0.028542,
+        0.028583,
+        0.028541,
+        0.026167
+      ],
+      "dequantize_samples_ms": [
+        0.026084,
+        0.028583,
+        0.028417,
+        0.0285,
+        0.0285
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "flat_4bit",
+      "seed": 2,
+      "outlier_channels": [],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 262784,
+      "actual_stored_bytes": 525000,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 262144,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.990258158792012,
+      "actual_compression_ratio": 1.997287619047619,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.2506103515625,
+      "actual_byte_ratio": 0.5006790161132812,
+      "relative_l2_error": 0.17761262758005394,
+      "max_absolute_error": 0.30712890625,
+      "effective_bits": 4,
+      "quantize_ms": 0.390959,
+      "dequantize_ms": 0.169292,
+      "quantize_samples_ms": [
+        0.390959,
+        0.389458,
+        0.391958,
+        0.393833,
+        0.382667
+      ],
+      "dequantize_samples_ms": [
+        0.168417,
+        0.16925,
+        0.169416,
+        0.169292,
+        0.169375
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "fp16",
+      "seed": 0,
+      "outlier_channels": [],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 4194304,
+      "actual_stored_bytes": 4194376,
+      "metadata_bytes": 0,
+      "logical_payload_bytes": 4194304,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.0,
+      "actual_compression_ratio": 0.9999828341569759,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 1.0,
+      "actual_byte_ratio": 1.0000171661376953,
+      "relative_l2_error": 0.0,
+      "max_absolute_error": 0.0,
+      "effective_bits": 16,
+      "quantize_ms": 0.112125,
+      "dequantize_ms": 0.112958,
+      "quantize_samples_ms": [
+        0.108542,
+        0.118708,
+        0.112,
+        0.112125,
+        0.120542
+      ],
+      "dequantize_samples_ms": [
+        0.112958,
+        0.356375,
+        0.110542,
+        0.112125,
+        0.118291
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "flat_int8",
+      "seed": 0,
+      "outlier_channels": [],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 2097792,
+      "actual_stored_bytes": 2097864,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 2097152,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.9993898346451888,
+      "actual_compression_ratio": 1.999321214339919,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.500152587890625,
+      "actual_byte_ratio": 0.5001697540283203,
+      "relative_l2_error": 0.011212618931478053,
+      "max_absolute_error": 0.01953125,
+      "effective_bits": 8,
+      "quantize_ms": 1.907083,
+      "dequantize_ms": 0.669709,
+      "quantize_samples_ms": [
+        1.903791,
+        1.912042,
+        1.907083,
+        1.923917,
+        1.894167
+      ],
+      "dequantize_samples_ms": [
+        0.788292,
+        0.668875,
+        0.667667,
+        0.671375,
+        0.669709
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "upstream_adaptive",
+      "seed": 0,
+      "outlier_channels": [],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 921141,
+      "actual_stored_bytes": 2231933,
+      "metadata_bytes": 134709,
+      "logical_payload_bytes": 786432,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 4.5533789072465565,
+      "actual_compression_ratio": 1.8792248692053033,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.21961712837219238,
+      "actual_byte_ratio": 0.5321342945098877,
+      "relative_l2_error": 0.21425384023596766,
+      "max_absolute_error": 0.5791015625,
+      "effective_bits": 3,
+      "quantize_ms": 1.858333,
+      "dequantize_ms": 0.704458,
+      "quantize_samples_ms": [
+        1.857375,
+        1.858333,
+        1.848542,
+        1.861834,
+        1.937167
+      ],
+      "dequantize_samples_ms": [
+        0.745791,
+        0.710833,
+        0.704458,
+        0.700875,
+        0.698166
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "blockwise_4bit",
+      "seed": 0,
+      "outlier_channels": [],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 1180779,
+      "actual_stored_bytes": 2229427,
+      "metadata_bytes": 132203,
+      "logical_payload_bytes": 1048576,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.5521498942647183,
+      "actual_compression_ratio": 1.881337222523994,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28151965141296387,
+      "actual_byte_ratio": 0.5315368175506592,
+      "relative_l2_error": 0.09992927772114826,
+      "max_absolute_error": 0.26953125,
+      "effective_bits": 4,
+      "quantize_ms": 3.443791,
+      "dequantize_ms": 0.707083,
+      "quantize_samples_ms": [
+        3.479125,
+        3.463584,
+        3.443791,
+        3.443041,
+        3.431125
+      ],
+      "dequantize_samples_ms": [
+        0.73825,
+        0.715959,
+        0.707083,
+        0.705833,
+        0.704
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "flat_4bit",
+      "seed": 0,
+      "outlier_channels": [],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 1049216,
+      "actual_stored_bytes": 2097864,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 1048576,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.9975600829571794,
+      "actual_compression_ratio": 1.999321214339919,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.250152587890625,
+      "actual_byte_ratio": 0.5001697540283203,
+      "relative_l2_error": 0.19074448279405198,
+      "max_absolute_error": 0.3302001953125,
+      "effective_bits": 4,
+      "quantize_ms": 1.556584,
+      "dequantize_ms": 0.683,
+      "quantize_samples_ms": [
+        1.588292,
+        1.568375,
+        1.553959,
+        1.556584,
+        1.551125
+      ],
+      "dequantize_samples_ms": [
+        0.715333,
+        0.683,
+        0.682917,
+        0.684333,
+        0.681333
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "blockwise_4bit",
+      "seed": 1,
+      "outlier_channels": [],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 1180779,
+      "actual_stored_bytes": 2229427,
+      "metadata_bytes": 132203,
+      "logical_payload_bytes": 1048576,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.5521498942647183,
+      "actual_compression_ratio": 1.881337222523994,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28151965141296387,
+      "actual_byte_ratio": 0.5315368175506592,
+      "relative_l2_error": 0.09974045302254711,
+      "max_absolute_error": 0.269287109375,
+      "effective_bits": 4,
+      "quantize_ms": 3.450958,
+      "dequantize_ms": 0.739458,
+      "quantize_samples_ms": [
+        3.463917,
+        3.432458,
+        3.475667,
+        3.450958,
+        3.439417
+      ],
+      "dequantize_samples_ms": [
+        0.739458,
+        0.715375,
+        0.706208,
+        0.745416,
+        0.771666
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "flat_int8",
+      "seed": 1,
+      "outlier_channels": [],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 2097792,
+      "actual_stored_bytes": 2097864,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 2097152,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.9993898346451888,
+      "actual_compression_ratio": 1.999321214339919,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.500152587890625,
+      "actual_byte_ratio": 0.5001697540283203,
+      "relative_l2_error": 0.011348291766535385,
+      "max_absolute_error": 0.0196533203125,
+      "effective_bits": 8,
+      "quantize_ms": 1.921042,
+      "dequantize_ms": 0.675458,
+      "quantize_samples_ms": [
+        1.921042,
+        1.9275,
+        1.879375,
+        1.881333,
+        1.921542
+      ],
+      "dequantize_samples_ms": [
+        0.756667,
+        0.674041,
+        0.669583,
+        0.685584,
+        0.675458
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "fp16",
+      "seed": 1,
+      "outlier_channels": [],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 4194304,
+      "actual_stored_bytes": 4194376,
+      "metadata_bytes": 0,
+      "logical_payload_bytes": 4194304,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.0,
+      "actual_compression_ratio": 0.9999828341569759,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 1.0,
+      "actual_byte_ratio": 1.0000171661376953,
+      "relative_l2_error": 0.0,
+      "max_absolute_error": 0.0,
+      "effective_bits": 16,
+      "quantize_ms": 0.112875,
+      "dequantize_ms": 0.113792,
+      "quantize_samples_ms": [
+        0.112875,
+        0.115334,
+        0.109583,
+        0.112208,
+        0.114875
+      ],
+      "dequantize_samples_ms": [
+        0.113792,
+        0.187625,
+        0.107708,
+        0.123041,
+        0.11225
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "flat_4bit",
+      "seed": 1,
+      "outlier_channels": [],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 1049216,
+      "actual_stored_bytes": 2097864,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 1048576,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.9975600829571794,
+      "actual_compression_ratio": 1.999321214339919,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.250152587890625,
+      "actual_byte_ratio": 0.5001697540283203,
+      "relative_l2_error": 0.19285831817284457,
+      "max_absolute_error": 0.334228515625,
+      "effective_bits": 4,
+      "quantize_ms": 1.564042,
+      "dequantize_ms": 0.688417,
+      "quantize_samples_ms": [
+        1.555625,
+        1.564042,
+        1.558625,
+        1.570667,
+        1.5695
+      ],
+      "dequantize_samples_ms": [
+        0.74875,
+        0.719417,
+        0.686542,
+        0.688417,
+        0.685917
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "upstream_adaptive",
+      "seed": 1,
+      "outlier_channels": [],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 921141,
+      "actual_stored_bytes": 2231933,
+      "metadata_bytes": 134709,
+      "logical_payload_bytes": 786432,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 4.5533789072465565,
+      "actual_compression_ratio": 1.8792248692053033,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.21961712837219238,
+      "actual_byte_ratio": 0.5321342945098877,
+      "relative_l2_error": 0.21391211502178947,
+      "max_absolute_error": 0.575439453125,
+      "effective_bits": 3,
+      "quantize_ms": 1.8555,
+      "dequantize_ms": 0.69825,
+      "quantize_samples_ms": [
+        1.891625,
+        1.867833,
+        1.8555,
+        1.854667,
+        1.846541
+      ],
+      "dequantize_samples_ms": [
+        0.709791,
+        0.708833,
+        0.69825,
+        0.695584,
+        0.694833
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "blockwise_4bit",
+      "seed": 2,
+      "outlier_channels": [],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 1180779,
+      "actual_stored_bytes": 2229427,
+      "metadata_bytes": 132203,
+      "logical_payload_bytes": 1048576,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.5521498942647183,
+      "actual_compression_ratio": 1.881337222523994,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28151965141296387,
+      "actual_byte_ratio": 0.5315368175506592,
+      "relative_l2_error": 0.0997258137211888,
+      "max_absolute_error": 0.274505615234375,
+      "effective_bits": 4,
+      "quantize_ms": 3.463584,
+      "dequantize_ms": 0.711292,
+      "quantize_samples_ms": [
+        3.482125,
+        3.473417,
+        3.463584,
+        3.463,
+        3.452208
+      ],
+      "dequantize_samples_ms": [
+        0.736042,
+        0.717875,
+        0.711,
+        0.709166,
+        0.711292
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "flat_int8",
+      "seed": 2,
+      "outlier_channels": [],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 2097792,
+      "actual_stored_bytes": 2097864,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 2097152,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.9993898346451888,
+      "actual_compression_ratio": 1.999321214339919,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.500152587890625,
+      "actual_byte_ratio": 0.5001697540283203,
+      "relative_l2_error": 0.010963560442891556,
+      "max_absolute_error": 0.01953125,
+      "effective_bits": 8,
+      "quantize_ms": 1.951042,
+      "dequantize_ms": 0.679708,
+      "quantize_samples_ms": [
+        1.951042,
+        1.96325,
+        1.969667,
+        1.918875,
+        1.910667
+      ],
+      "dequantize_samples_ms": [
+        0.758917,
+        0.681208,
+        0.6705,
+        0.679708,
+        0.674167
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "fp16",
+      "seed": 2,
+      "outlier_channels": [],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 4194304,
+      "actual_stored_bytes": 4194376,
+      "metadata_bytes": 0,
+      "logical_payload_bytes": 4194304,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.0,
+      "actual_compression_ratio": 0.9999828341569759,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 1.0,
+      "actual_byte_ratio": 1.0000171661376953,
+      "relative_l2_error": 0.0,
+      "max_absolute_error": 0.0,
+      "effective_bits": 16,
+      "quantize_ms": 0.112208,
+      "dequantize_ms": 0.112834,
+      "quantize_samples_ms": [
+        0.112833,
+        0.112416,
+        0.112208,
+        0.112166,
+        0.112083
+      ],
+      "dequantize_samples_ms": [
+        0.112834,
+        0.1275,
+        0.112125,
+        0.129125,
+        0.112
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "flat_4bit",
+      "seed": 2,
+      "outlier_channels": [],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 1049216,
+      "actual_stored_bytes": 2097864,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 1048576,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.9975600829571794,
+      "actual_compression_ratio": 1.999321214339919,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.250152587890625,
+      "actual_byte_ratio": 0.5001697540283203,
+      "relative_l2_error": 0.186588055091952,
+      "max_absolute_error": 0.32421875,
+      "effective_bits": 4,
+      "quantize_ms": 1.580708,
+      "dequantize_ms": 0.687833,
+      "quantize_samples_ms": [
+        1.5855,
+        1.580708,
+        1.5925,
+        1.578041,
+        1.580125
+      ],
+      "dequantize_samples_ms": [
+        0.723125,
+        0.687833,
+        0.685292,
+        0.684708,
+        0.705375
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "upstream_adaptive",
+      "seed": 2,
+      "outlier_channels": [],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 921141,
+      "actual_stored_bytes": 2231933,
+      "metadata_bytes": 134709,
+      "logical_payload_bytes": 786432,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 4.5533789072465565,
+      "actual_compression_ratio": 1.8792248692053033,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.21961712837219238,
+      "actual_byte_ratio": 0.5321342945098877,
+      "relative_l2_error": 0.21390909578366013,
+      "max_absolute_error": 0.5830078125,
+      "effective_bits": 3,
+      "quantize_ms": 1.84875,
+      "dequantize_ms": 0.699708,
+      "quantize_samples_ms": [
+        1.866208,
+        1.881125,
+        1.84875,
+        1.847,
+        1.843292
+      ],
+      "dequantize_samples_ms": [
+        0.709625,
+        0.699708,
+        0.698666,
+        0.696459,
+        0.7085
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "fp16",
+      "seed": 0,
+      "outlier_channels": [],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 16777216,
+      "actual_stored_bytes": 16777288,
+      "metadata_bytes": 0,
+      "logical_payload_bytes": 16777216,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.0,
+      "actual_compression_ratio": 0.9999957084839933,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 1.0,
+      "actual_byte_ratio": 1.0000042915344238,
+      "relative_l2_error": 0.0,
+      "max_absolute_error": 0.0,
+      "effective_bits": 16,
+      "quantize_ms": 0.525041,
+      "dequantize_ms": 0.59,
+      "quantize_samples_ms": [
+        0.533708,
+        0.535292,
+        0.524125,
+        0.518,
+        0.525041
+      ],
+      "dequantize_samples_ms": [
+        0.583708,
+        1.406,
+        0.624833,
+        0.59,
+        0.538792
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "flat_int8",
+      "seed": 0,
+      "outlier_channels": [],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 8389248,
+      "actual_stored_bytes": 8389320,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 8388608,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.999847423750019,
+      "actual_compression_ratio": 1.999830260378672,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.5000381469726562,
+      "actual_byte_ratio": 0.5000424385070801,
+      "relative_l2_error": 0.011824617448627695,
+      "max_absolute_error": 0.021484375,
+      "effective_bits": 8,
+      "quantize_ms": 8.314042,
+      "dequantize_ms": 3.278833,
+      "quantize_samples_ms": [
+        8.338792,
+        8.314042,
+        8.681083,
+        8.217459,
+        8.213333
+      ],
+      "dequantize_samples_ms": [
+        3.38675,
+        3.284916,
+        3.257625,
+        3.278833,
+        3.184334
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "blockwise_4bit",
+      "seed": 0,
+      "outlier_channels": [],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 4719723,
+      "actual_stored_bytes": 8914099,
+      "metadata_bytes": 525419,
+      "logical_payload_bytes": 4194304,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.55470352815197,
+      "actual_compression_ratio": 1.882098908706309,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28131741285324097,
+      "actual_byte_ratio": 0.5313217043876648,
+      "relative_l2_error": 0.09980749641072852,
+      "max_absolute_error": 0.2880859375,
+      "effective_bits": 4,
+      "quantize_ms": 14.399167,
+      "dequantize_ms": 3.2945,
+      "quantize_samples_ms": [
+        14.401958,
+        14.38675,
+        14.396166,
+        14.421834,
+        14.399167
+      ],
+      "dequantize_samples_ms": [
+        3.343,
+        3.318708,
+        3.2945,
+        3.269292,
+        3.280209
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "flat_4bit",
+      "seed": 0,
+      "outlier_channels": [],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 4194944,
+      "actual_stored_bytes": 8389320,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 4194304,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.999389741555549,
+      "actual_compression_ratio": 1.999830260378672,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.25003814697265625,
+      "actual_byte_ratio": 0.5000424385070801,
+      "relative_l2_error": 0.20096621324965014,
+      "max_absolute_error": 0.34814453125,
+      "effective_bits": 4,
+      "quantize_ms": 6.868083,
+      "dequantize_ms": 3.211,
+      "quantize_samples_ms": [
+        6.831292,
+        6.877667,
+        6.868083,
+        6.851667,
+        6.872666
+      ],
+      "dequantize_samples_ms": [
+        3.342875,
+        3.211,
+        3.185875,
+        3.183958,
+        3.224417
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "upstream_adaptive",
+      "seed": 0,
+      "outlier_channels": [],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 2631221,
+      "actual_stored_bytes": 8922749,
+      "metadata_bytes": 534069,
+      "logical_payload_bytes": 2097152,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 6.37620937199878,
+      "actual_compression_ratio": 1.880274341461359,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.1568329930305481,
+      "actual_byte_ratio": 0.5318372845649719,
+      "relative_l2_error": 0.5008010355112533,
+      "max_absolute_error": 1.4501953125,
+      "effective_bits": 2,
+      "quantize_ms": 8.152083,
+      "dequantize_ms": 3.176791,
+      "quantize_samples_ms": [
+        8.209584,
+        8.149792,
+        8.145416,
+        8.152083,
+        8.165042
+      ],
+      "dequantize_samples_ms": [
+        3.17475,
+        3.170417,
+        3.192917,
+        3.189375,
+        3.176791
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "flat_int8",
+      "seed": 1,
+      "outlier_channels": [],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 8389248,
+      "actual_stored_bytes": 8389320,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 8388608,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.999847423750019,
+      "actual_compression_ratio": 1.999830260378672,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.5000381469726562,
+      "actual_byte_ratio": 0.5000424385070801,
+      "relative_l2_error": 0.011527363935666918,
+      "max_absolute_error": 0.02001953125,
+      "effective_bits": 8,
+      "quantize_ms": 8.457792,
+      "dequantize_ms": 3.240292,
+      "quantize_samples_ms": [
+        8.312167,
+        8.982167,
+        8.457792,
+        8.447583,
+        8.623833
+      ],
+      "dequantize_samples_ms": [
+        3.381458,
+        3.297625,
+        3.240292,
+        3.219666,
+        3.185792
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "blockwise_4bit",
+      "seed": 1,
+      "outlier_channels": [],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 4719723,
+      "actual_stored_bytes": 8914099,
+      "metadata_bytes": 525419,
+      "logical_payload_bytes": 4194304,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.55470352815197,
+      "actual_compression_ratio": 1.882098908706309,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28131741285324097,
+      "actual_byte_ratio": 0.5313217043876648,
+      "relative_l2_error": 0.09978644904295544,
+      "max_absolute_error": 0.279296875,
+      "effective_bits": 4,
+      "quantize_ms": 14.447042,
+      "dequantize_ms": 3.301292,
+      "quantize_samples_ms": [
+        14.485167,
+        14.4335,
+        14.479833,
+        14.436625,
+        14.447042
+      ],
+      "dequantize_samples_ms": [
+        3.340125,
+        3.301292,
+        3.302583,
+        3.278958,
+        3.263833
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "flat_4bit",
+      "seed": 1,
+      "outlier_channels": [],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 4194944,
+      "actual_stored_bytes": 8389320,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 4194304,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.999389741555549,
+      "actual_compression_ratio": 1.999830260378672,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.25003814697265625,
+      "actual_byte_ratio": 0.5000424385070801,
+      "relative_l2_error": 0.1959603461651427,
+      "max_absolute_error": 0.33984375,
+      "effective_bits": 4,
+      "quantize_ms": 6.871666,
+      "dequantize_ms": 3.188625,
+      "quantize_samples_ms": [
+        6.888625,
+        6.872083,
+        6.863125,
+        6.871666,
+        6.861291
+      ],
+      "dequantize_samples_ms": [
+        3.360958,
+        3.219542,
+        3.188625,
+        3.177291,
+        3.137042
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "upstream_adaptive",
+      "seed": 1,
+      "outlier_channels": [],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 2631221,
+      "actual_stored_bytes": 8922749,
+      "metadata_bytes": 534069,
+      "logical_payload_bytes": 2097152,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 6.37620937199878,
+      "actual_compression_ratio": 1.880274341461359,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.1568329930305481,
+      "actual_byte_ratio": 0.5318372845649719,
+      "relative_l2_error": 0.5005279199624793,
+      "max_absolute_error": 1.39373779296875,
+      "effective_bits": 2,
+      "quantize_ms": 8.163125,
+      "dequantize_ms": 3.193209,
+      "quantize_samples_ms": [
+        8.268166,
+        8.133333,
+        8.185875,
+        8.146666,
+        8.163125
+      ],
+      "dequantize_samples_ms": [
+        3.200084,
+        3.197792,
+        3.193209,
+        3.190167,
+        3.170333
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "fp16",
+      "seed": 1,
+      "outlier_channels": [],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 16777216,
+      "actual_stored_bytes": 16777288,
+      "metadata_bytes": 0,
+      "logical_payload_bytes": 16777216,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.0,
+      "actual_compression_ratio": 0.9999957084839933,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 1.0,
+      "actual_byte_ratio": 1.0000042915344238,
+      "relative_l2_error": 0.0,
+      "max_absolute_error": 0.0,
+      "effective_bits": 16,
+      "quantize_ms": 0.5215,
+      "dequantize_ms": 0.552,
+      "quantize_samples_ms": [
+        0.529375,
+        0.5215,
+        0.535292,
+        0.517625,
+        0.515875
+      ],
+      "dequantize_samples_ms": [
+        0.569,
+        0.684875,
+        0.551083,
+        0.552,
+        0.545416
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "blockwise_4bit",
+      "seed": 2,
+      "outlier_channels": [],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 4719723,
+      "actual_stored_bytes": 8914099,
+      "metadata_bytes": 525419,
+      "logical_payload_bytes": 4194304,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.55470352815197,
+      "actual_compression_ratio": 1.882098908706309,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28131741285324097,
+      "actual_byte_ratio": 0.5313217043876648,
+      "relative_l2_error": 0.09981183975700174,
+      "max_absolute_error": 0.286865234375,
+      "effective_bits": 4,
+      "quantize_ms": 14.661958,
+      "dequantize_ms": 3.299167,
+      "quantize_samples_ms": [
+        14.661958,
+        14.604167,
+        14.410875,
+        14.750375,
+        14.692667
+      ],
+      "dequantize_samples_ms": [
+        3.334917,
+        3.303667,
+        3.297834,
+        3.283,
+        3.299167
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "flat_4bit",
+      "seed": 2,
+      "outlier_channels": [],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 4194944,
+      "actual_stored_bytes": 8389320,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 4194304,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.999389741555549,
+      "actual_compression_ratio": 1.999830260378672,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.25003814697265625,
+      "actual_byte_ratio": 0.5000424385070801,
+      "relative_l2_error": 0.20369534136975564,
+      "max_absolute_error": 0.353515625,
+      "effective_bits": 4,
+      "quantize_ms": 7.03325,
+      "dequantize_ms": 3.243958,
+      "quantize_samples_ms": [
+        6.875125,
+        6.994833,
+        7.03325,
+        7.064667,
+        7.040042
+      ],
+      "dequantize_samples_ms": [
+        3.309667,
+        3.265833,
+        3.243958,
+        3.191,
+        3.16325
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "upstream_adaptive",
+      "seed": 2,
+      "outlier_channels": [],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 2631221,
+      "actual_stored_bytes": 8922749,
+      "metadata_bytes": 534069,
+      "logical_payload_bytes": 2097152,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 6.37620937199878,
+      "actual_compression_ratio": 1.880274341461359,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.1568329930305481,
+      "actual_byte_ratio": 0.5318372845649719,
+      "relative_l2_error": 0.5005917450137177,
+      "max_absolute_error": 1.444091796875,
+      "effective_bits": 2,
+      "quantize_ms": 8.286417,
+      "dequantize_ms": 3.220375,
+      "quantize_samples_ms": [
+        8.288,
+        8.166583,
+        8.179083,
+        8.32525,
+        8.286417
+      ],
+      "dequantize_samples_ms": [
+        3.220375,
+        3.313042,
+        3.201541,
+        3.229333,
+        3.211917
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "flat_int8",
+      "seed": 2,
+      "outlier_channels": [],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 8389248,
+      "actual_stored_bytes": 8389320,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 8388608,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.999847423750019,
+      "actual_compression_ratio": 1.999830260378672,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.5000381469726562,
+      "actual_byte_ratio": 0.5000424385070801,
+      "relative_l2_error": 0.011982999894264998,
+      "max_absolute_error": 0.021484375,
+      "effective_bits": 8,
+      "quantize_ms": 8.438,
+      "dequantize_ms": 3.341375,
+      "quantize_samples_ms": [
+        8.420958,
+        8.443625,
+        8.438,
+        8.38975,
+        8.511417
+      ],
+      "dequantize_samples_ms": [
+        3.406334,
+        3.341375,
+        3.278417,
+        3.248584,
+        3.344333
+      ]
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "fp16",
+      "seed": 2,
+      "outlier_channels": [],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 16777216,
+      "actual_stored_bytes": 16777288,
+      "metadata_bytes": 0,
+      "logical_payload_bytes": 16777216,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.0,
+      "actual_compression_ratio": 0.9999957084839933,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 1.0,
+      "actual_byte_ratio": 1.0000042915344238,
+      "relative_l2_error": 0.0,
+      "max_absolute_error": 0.0,
+      "effective_bits": 16,
+      "quantize_ms": 0.523417,
+      "dequantize_ms": 0.551,
+      "quantize_samples_ms": [
+        0.529166,
+        0.523417,
+        0.517792,
+        0.523833,
+        0.523208
+      ],
+      "dequantize_samples_ms": [
+        0.572292,
+        0.574125,
+        0.551,
+        0.549333,
+        0.538417
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "flat_4bit",
+      "seed": 0,
+      "outlier_channels": [
+        57,
+        104,
+        85,
+        64
+      ],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 262784,
+      "actual_stored_bytes": 525000,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 262144,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.990258158792012,
+      "actual_compression_ratio": 1.997287619047619,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.2506103515625,
+      "actual_byte_ratio": 0.5006790161132812,
+      "relative_l2_error": 0.7470530176043082,
+      "max_absolute_error": 5.46875,
+      "effective_bits": 4,
+      "quantize_ms": 0.399041,
+      "dequantize_ms": 0.171166,
+      "quantize_samples_ms": [
+        0.399041,
+        0.395875,
+        0.395417,
+        0.400625,
+        0.40025
+      ],
+      "dequantize_samples_ms": [
+        0.177417,
+        0.171166,
+        0.170833,
+        0.175917,
+        0.170542
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "flat_int8",
+      "seed": 0,
+      "outlier_channels": [
+        57,
+        104,
+        85,
+        64
+      ],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 524928,
+      "actual_stored_bytes": 525000,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 524288,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.9975615703486955,
+      "actual_compression_ratio": 1.997287619047619,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.5006103515625,
+      "actual_byte_ratio": 0.5006790161132812,
+      "relative_l2_error": 0.05081624027817238,
+      "max_absolute_error": 0.328125,
+      "effective_bits": 8,
+      "quantize_ms": 0.463375,
+      "dequantize_ms": 0.170792,
+      "quantize_samples_ms": [
+        0.460167,
+        0.464333,
+        0.463375,
+        0.4575,
+        0.468041
+      ],
+      "dequantize_samples_ms": [
+        0.169584,
+        0.170792,
+        0.176042,
+        0.175417,
+        0.170625
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "upstream_adaptive",
+      "seed": 0,
+      "outlier_channels": [
+        57,
+        104,
+        85,
+        64
+      ],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 297013,
+      "actual_stored_bytes": 559229,
+      "metadata_bytes": 34869,
+      "logical_payload_bytes": 262144,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.5304043930737037,
+      "actual_compression_ratio": 1.8750386693107832,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28325366973876953,
+      "actual_byte_ratio": 0.5333223342895508,
+      "relative_l2_error": 0.2380911190774484,
+      "max_absolute_error": 3.63671875,
+      "effective_bits": 4,
+      "quantize_ms": 0.464834,
+      "dequantize_ms": 0.170625,
+      "quantize_samples_ms": [
+        0.476208,
+        0.465667,
+        0.464834,
+        0.464625,
+        0.464334
+      ],
+      "dequantize_samples_ms": [
+        0.171625,
+        0.170625,
+        0.170208,
+        0.176417,
+        0.169875
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "blockwise_4bit",
+      "seed": 0,
+      "outlier_channels": [
+        57,
+        104,
+        85,
+        64
+      ],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 296043,
+      "actual_stored_bytes": 558259,
+      "metadata_bytes": 33899,
+      "logical_payload_bytes": 262144,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.5419719432649988,
+      "actual_compression_ratio": 1.878296632924861,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28232860565185547,
+      "actual_byte_ratio": 0.5323972702026367,
+      "relative_l2_error": 0.2380911190774484,
+      "max_absolute_error": 3.63671875,
+      "effective_bits": 4,
+      "quantize_ms": 0.910917,
+      "dequantize_ms": 0.175625,
+      "quantize_samples_ms": [
+        0.912917,
+        0.910917,
+        0.908292,
+        0.914417,
+        0.90925
+      ],
+      "dequantize_samples_ms": [
+        0.176959,
+        0.175625,
+        0.175417,
+        0.176083,
+        0.175125
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "fp16",
+      "seed": 0,
+      "outlier_channels": [
+        57,
+        104,
+        85,
+        64
+      ],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 1048576,
+      "actual_stored_bytes": 1048648,
+      "metadata_bytes": 0,
+      "logical_payload_bytes": 1048576,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.0,
+      "actual_compression_ratio": 0.9999313401637155,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 1.0,
+      "actual_byte_ratio": 1.0000686645507812,
+      "relative_l2_error": 0.0,
+      "max_absolute_error": 0.0,
+      "effective_bits": 16,
+      "quantize_ms": 0.028666,
+      "dequantize_ms": 0.028625,
+      "quantize_samples_ms": [
+        0.028833,
+        0.028667,
+        0.028666,
+        0.028625,
+        0.028583
+      ],
+      "dequantize_samples_ms": [
+        0.028542,
+        0.028708,
+        0.028584,
+        0.028708,
+        0.028625
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "blockwise_4bit",
+      "seed": 1,
+      "outlier_channels": [
+        65,
+        3,
+        4,
+        73
+      ],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 296043,
+      "actual_stored_bytes": 558259,
+      "metadata_bytes": 33899,
+      "logical_payload_bytes": 262144,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.5419719432649988,
+      "actual_compression_ratio": 1.878296632924861,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28232860565185547,
+      "actual_byte_ratio": 0.5323972702026367,
+      "relative_l2_error": 0.2354069604154122,
+      "max_absolute_error": 3.77197265625,
+      "effective_bits": 4,
+      "quantize_ms": 0.798125,
+      "dequantize_ms": 0.175333,
+      "quantize_samples_ms": [
+        0.8035,
+        0.794,
+        0.799208,
+        0.794666,
+        0.798125
+      ],
+      "dequantize_samples_ms": [
+        0.17675,
+        0.175542,
+        0.175333,
+        0.174958,
+        0.175167
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "flat_4bit",
+      "seed": 1,
+      "outlier_channels": [
+        65,
+        3,
+        4,
+        73
+      ],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 262784,
+      "actual_stored_bytes": 525000,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 262144,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.990258158792012,
+      "actual_compression_ratio": 1.997287619047619,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.2506103515625,
+      "actual_byte_ratio": 0.5006790161132812,
+      "relative_l2_error": 1.040010775732632,
+      "max_absolute_error": 5.0,
+      "effective_bits": 4,
+      "quantize_ms": 0.395292,
+      "dequantize_ms": 0.170125,
+      "quantize_samples_ms": [
+        0.396958,
+        0.395292,
+        0.397625,
+        0.394917,
+        0.394708
+      ],
+      "dequantize_samples_ms": [
+        0.169333,
+        0.170125,
+        0.170167,
+        0.169833,
+        0.170166
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "upstream_adaptive",
+      "seed": 1,
+      "outlier_channels": [
+        65,
+        3,
+        4,
+        73
+      ],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 297013,
+      "actual_stored_bytes": 559229,
+      "metadata_bytes": 34869,
+      "logical_payload_bytes": 262144,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.5304043930737037,
+      "actual_compression_ratio": 1.8750386693107832,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28325366973876953,
+      "actual_byte_ratio": 0.5333223342895508,
+      "relative_l2_error": 0.2354069604154122,
+      "max_absolute_error": 3.77197265625,
+      "effective_bits": 4,
+      "quantize_ms": 0.464458,
+      "dequantize_ms": 0.170541,
+      "quantize_samples_ms": [
+        0.465292,
+        0.464458,
+        0.46325,
+        0.464292,
+        0.4645
+      ],
+      "dequantize_samples_ms": [
+        0.17175,
+        0.170667,
+        0.170541,
+        0.170292,
+        0.170083
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "flat_int8",
+      "seed": 1,
+      "outlier_channels": [
+        65,
+        3,
+        4,
+        73
+      ],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 524928,
+      "actual_stored_bytes": 525000,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 524288,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.9975615703486955,
+      "actual_compression_ratio": 1.997287619047619,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.5006103515625,
+      "actual_byte_ratio": 0.5006790161132812,
+      "relative_l2_error": 0.04609418604203361,
+      "max_absolute_error": 0.296875,
+      "effective_bits": 8,
+      "quantize_ms": 0.458125,
+      "dequantize_ms": 0.170125,
+      "quantize_samples_ms": [
+        0.46275,
+        0.457709,
+        0.457917,
+        0.464042,
+        0.458125
+      ],
+      "dequantize_samples_ms": [
+        0.169833,
+        0.171167,
+        0.171,
+        0.169625,
+        0.170125
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "fp16",
+      "seed": 1,
+      "outlier_channels": [
+        65,
+        3,
+        4,
+        73
+      ],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 1048576,
+      "actual_stored_bytes": 1048648,
+      "metadata_bytes": 0,
+      "logical_payload_bytes": 1048576,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.0,
+      "actual_compression_ratio": 0.9999313401637155,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 1.0,
+      "actual_byte_ratio": 1.0000686645507812,
+      "relative_l2_error": 0.0,
+      "max_absolute_error": 0.0,
+      "effective_bits": 16,
+      "quantize_ms": 0.028791,
+      "dequantize_ms": 0.028583,
+      "quantize_samples_ms": [
+        0.028833,
+        0.02875,
+        0.02875,
+        0.028791,
+        0.029083
+      ],
+      "dequantize_samples_ms": [
+        0.028625,
+        0.028667,
+        0.028583,
+        0.0285,
+        0.0285
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "flat_int8",
+      "seed": 2,
+      "outlier_channels": [
+        27,
+        98,
+        73,
+        59
+      ],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 524928,
+      "actual_stored_bytes": 525000,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 524288,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.9975615703486955,
+      "actual_compression_ratio": 1.997287619047619,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.5006103515625,
+      "actual_byte_ratio": 0.5006790161132812,
+      "relative_l2_error": 0.05016092912376867,
+      "max_absolute_error": 0.3203125,
+      "effective_bits": 8,
+      "quantize_ms": 0.457833,
+      "dequantize_ms": 0.169458,
+      "quantize_samples_ms": [
+        0.460792,
+        0.458916,
+        0.457833,
+        0.457333,
+        0.457583
+      ],
+      "dequantize_samples_ms": [
+        0.169458,
+        0.1705,
+        0.170875,
+        0.169,
+        0.169333
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "blockwise_4bit",
+      "seed": 2,
+      "outlier_channels": [
+        27,
+        98,
+        73,
+        59
+      ],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 296043,
+      "actual_stored_bytes": 558259,
+      "metadata_bytes": 33899,
+      "logical_payload_bytes": 262144,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.5419719432649988,
+      "actual_compression_ratio": 1.878296632924861,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28232860565185547,
+      "actual_byte_ratio": 0.5323972702026367,
+      "relative_l2_error": 0.234353346055402,
+      "max_absolute_error": 4.11328125,
+      "effective_bits": 4,
+      "quantize_ms": 0.894292,
+      "dequantize_ms": 0.17525,
+      "quantize_samples_ms": [
+        0.901041,
+        0.894292,
+        0.895208,
+        0.892208,
+        0.892542
+      ],
+      "dequantize_samples_ms": [
+        0.176584,
+        0.175333,
+        0.17525,
+        0.174666,
+        0.174542
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "upstream_adaptive",
+      "seed": 2,
+      "outlier_channels": [
+        27,
+        98,
+        73,
+        59
+      ],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 297013,
+      "actual_stored_bytes": 559229,
+      "metadata_bytes": 34869,
+      "logical_payload_bytes": 262144,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.5304043930737037,
+      "actual_compression_ratio": 1.8750386693107832,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28325366973876953,
+      "actual_byte_ratio": 0.5333223342895508,
+      "relative_l2_error": 0.234353346055402,
+      "max_absolute_error": 4.11328125,
+      "effective_bits": 4,
+      "quantize_ms": 0.465042,
+      "dequantize_ms": 0.170458,
+      "quantize_samples_ms": [
+        0.464458,
+        0.465042,
+        0.466917,
+        0.464209,
+        0.468
+      ],
+      "dequantize_samples_ms": [
+        0.171416,
+        0.170458,
+        0.170417,
+        0.170791,
+        0.17025
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "fp16",
+      "seed": 2,
+      "outlier_channels": [
+        27,
+        98,
+        73,
+        59
+      ],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 1048576,
+      "actual_stored_bytes": 1048648,
+      "metadata_bytes": 0,
+      "logical_payload_bytes": 1048576,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.0,
+      "actual_compression_ratio": 0.9999313401637155,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 1.0,
+      "actual_byte_ratio": 1.0000686645507812,
+      "relative_l2_error": 0.0,
+      "max_absolute_error": 0.0,
+      "effective_bits": 16,
+      "quantize_ms": 0.028625,
+      "dequantize_ms": 0.028625,
+      "quantize_samples_ms": [
+        0.02875,
+        0.028667,
+        0.028583,
+        0.028625,
+        0.028625
+      ],
+      "dequantize_samples_ms": [
+        0.029542,
+        0.028583,
+        0.028625,
+        0.028542,
+        0.028625
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "flat_4bit",
+      "seed": 2,
+      "outlier_channels": [
+        27,
+        98,
+        73,
+        59
+      ],
+      "original_bytes": 1048576,
+      "logical_packed_bytes": 262784,
+      "actual_stored_bytes": 525000,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 262144,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.990258158792012,
+      "actual_compression_ratio": 1.997287619047619,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.2506103515625,
+      "actual_byte_ratio": 0.5006790161132812,
+      "relative_l2_error": 0.5371901288854707,
+      "max_absolute_error": 5.4375,
+      "effective_bits": 4,
+      "quantize_ms": 0.394833,
+      "dequantize_ms": 0.170166,
+      "quantize_samples_ms": [
+        0.396625,
+        0.394833,
+        0.397458,
+        0.394083,
+        0.39425
+      ],
+      "dequantize_samples_ms": [
+        0.169458,
+        0.170166,
+        0.170375,
+        0.169875,
+        0.170375
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "fp16",
+      "seed": 0,
+      "outlier_channels": [
+        94,
+        83,
+        69,
+        86
+      ],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 4194304,
+      "actual_stored_bytes": 4194376,
+      "metadata_bytes": 0,
+      "logical_payload_bytes": 4194304,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.0,
+      "actual_compression_ratio": 0.9999828341569759,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 1.0,
+      "actual_byte_ratio": 1.0000171661376953,
+      "relative_l2_error": 0.0,
+      "max_absolute_error": 0.0,
+      "effective_bits": 16,
+      "quantize_ms": 0.112292,
+      "dequantize_ms": 0.112791,
+      "quantize_samples_ms": [
+        0.114792,
+        0.11275,
+        0.112292,
+        0.11225,
+        0.112083
+      ],
+      "dequantize_samples_ms": [
+        0.112791,
+        0.127583,
+        0.112084,
+        0.126583,
+        0.112041
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "flat_int8",
+      "seed": 0,
+      "outlier_channels": [
+        94,
+        83,
+        69,
+        86
+      ],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 2097792,
+      "actual_stored_bytes": 2097864,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 2097152,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.9993898346451888,
+      "actual_compression_ratio": 1.999321214339919,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.500152587890625,
+      "actual_byte_ratio": 0.5001697540283203,
+      "relative_l2_error": 0.0583612759359213,
+      "max_absolute_error": 0.375,
+      "effective_bits": 8,
+      "quantize_ms": 1.93625,
+      "dequantize_ms": 0.675208,
+      "quantize_samples_ms": [
+        1.941042,
+        1.927208,
+        1.93625,
+        1.9305,
+        1.956916
+      ],
+      "dequantize_samples_ms": [
+        0.796125,
+        0.675208,
+        0.672917,
+        0.675792,
+        0.673375
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "upstream_adaptive",
+      "seed": 0,
+      "outlier_channels": [
+        94,
+        83,
+        69,
+        86
+      ],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 921141,
+      "actual_stored_bytes": 2231933,
+      "metadata_bytes": 134709,
+      "logical_payload_bytes": 786432,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 4.5533789072465565,
+      "actual_compression_ratio": 1.8792248692053033,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.21961712837219238,
+      "actual_byte_ratio": 0.5321342945098877,
+      "relative_l2_error": 0.5151762304017541,
+      "max_absolute_error": 8.453125,
+      "effective_bits": 3,
+      "quantize_ms": 1.864458,
+      "dequantize_ms": 0.713833,
+      "quantize_samples_ms": [
+        1.864458,
+        1.866667,
+        1.85775,
+        1.860959,
+        1.873709
+      ],
+      "dequantize_samples_ms": [
+        0.713833,
+        0.705625,
+        0.730333,
+        0.716125,
+        0.71075
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "blockwise_4bit",
+      "seed": 0,
+      "outlier_channels": [
+        94,
+        83,
+        69,
+        86
+      ],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 1180779,
+      "actual_stored_bytes": 2229427,
+      "metadata_bytes": 132203,
+      "logical_payload_bytes": 1048576,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.5521498942647183,
+      "actual_compression_ratio": 1.881337222523994,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28151965141296387,
+      "actual_byte_ratio": 0.5315368175506592,
+      "relative_l2_error": 0.23632868277496907,
+      "max_absolute_error": 4.302734375,
+      "effective_bits": 4,
+      "quantize_ms": 3.742291,
+      "dequantize_ms": 0.712708,
+      "quantize_samples_ms": [
+        3.767042,
+        3.742291,
+        3.732959,
+        3.73825,
+        3.744625
+      ],
+      "dequantize_samples_ms": [
+        0.744459,
+        0.712708,
+        0.70975,
+        0.706792,
+        0.714875
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "flat_4bit",
+      "seed": 0,
+      "outlier_channels": [
+        94,
+        83,
+        69,
+        86
+      ],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 1049216,
+      "actual_stored_bytes": 2097864,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 1048576,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.9975600829571794,
+      "actual_compression_ratio": 1.999321214339919,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.250152587890625,
+      "actual_byte_ratio": 0.5001697540283203,
+      "relative_l2_error": 0.38114397882413426,
+      "max_absolute_error": 6.296875,
+      "effective_bits": 4,
+      "quantize_ms": 1.584292,
+      "dequantize_ms": 0.686542,
+      "quantize_samples_ms": [
+        1.69,
+        1.616708,
+        1.5595,
+        1.584292,
+        1.57575
+      ],
+      "dequantize_samples_ms": [
+        0.72175,
+        0.699166,
+        0.686542,
+        0.685042,
+        0.6855
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "blockwise_4bit",
+      "seed": 1,
+      "outlier_channels": [
+        48,
+        109,
+        81,
+        0
+      ],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 1180779,
+      "actual_stored_bytes": 2229427,
+      "metadata_bytes": 132203,
+      "logical_payload_bytes": 1048576,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.5521498942647183,
+      "actual_compression_ratio": 1.881337222523994,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28151965141296387,
+      "actual_byte_ratio": 0.5315368175506592,
+      "relative_l2_error": 0.23668255260776047,
+      "max_absolute_error": 4.474609375,
+      "effective_bits": 4,
+      "quantize_ms": 3.205125,
+      "dequantize_ms": 0.719417,
+      "quantize_samples_ms": [
+        3.234625,
+        3.228083,
+        3.205125,
+        3.200125,
+        3.187834
+      ],
+      "dequantize_samples_ms": [
+        0.74875,
+        0.719417,
+        0.714708,
+        0.712917,
+        0.721459
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "flat_int8",
+      "seed": 1,
+      "outlier_channels": [
+        48,
+        109,
+        81,
+        0
+      ],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 2097792,
+      "actual_stored_bytes": 2097864,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 2097152,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.9993898346451888,
+      "actual_compression_ratio": 1.999321214339919,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.500152587890625,
+      "actual_byte_ratio": 0.5001697540283203,
+      "relative_l2_error": 0.05200551733817697,
+      "max_absolute_error": 0.34375,
+      "effective_bits": 8,
+      "quantize_ms": 1.92275,
+      "dequantize_ms": 0.678459,
+      "quantize_samples_ms": [
+        1.951542,
+        1.929375,
+        1.90975,
+        1.92275,
+        1.920083
+      ],
+      "dequantize_samples_ms": [
+        0.766833,
+        0.678459,
+        0.673667,
+        0.686625,
+        0.675542
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "fp16",
+      "seed": 1,
+      "outlier_channels": [
+        48,
+        109,
+        81,
+        0
+      ],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 4194304,
+      "actual_stored_bytes": 4194376,
+      "metadata_bytes": 0,
+      "logical_payload_bytes": 4194304,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.0,
+      "actual_compression_ratio": 0.9999828341569759,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 1.0,
+      "actual_byte_ratio": 1.0000171661376953,
+      "relative_l2_error": 0.0,
+      "max_absolute_error": 0.0,
+      "effective_bits": 16,
+      "quantize_ms": 0.1125,
+      "dequantize_ms": 0.113458,
+      "quantize_samples_ms": [
+        0.113375,
+        0.112875,
+        0.1125,
+        0.112292,
+        0.11225
+      ],
+      "dequantize_samples_ms": [
+        0.113458,
+        0.128291,
+        0.112333,
+        0.126791,
+        0.112125
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "flat_4bit",
+      "seed": 1,
+      "outlier_channels": [
+        48,
+        109,
+        81,
+        0
+      ],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 1049216,
+      "actual_stored_bytes": 2097864,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 1048576,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.9975600829571794,
+      "actual_compression_ratio": 1.999321214339919,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.250152587890625,
+      "actual_byte_ratio": 0.5001697540283203,
+      "relative_l2_error": 1.2762945047401835,
+      "max_absolute_error": 5.625,
+      "effective_bits": 4,
+      "quantize_ms": 1.584709,
+      "dequantize_ms": 0.688875,
+      "quantize_samples_ms": [
+        1.587833,
+        1.581209,
+        1.584709,
+        1.582375,
+        1.62
+      ],
+      "dequantize_samples_ms": [
+        0.716667,
+        0.695292,
+        0.688792,
+        0.688875,
+        0.68575
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "upstream_adaptive",
+      "seed": 1,
+      "outlier_channels": [
+        48,
+        109,
+        81,
+        0
+      ],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 921141,
+      "actual_stored_bytes": 2231933,
+      "metadata_bytes": 134709,
+      "logical_payload_bytes": 786432,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 4.5533789072465565,
+      "actual_compression_ratio": 1.8792248692053033,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.21961712837219238,
+      "actual_byte_ratio": 0.5321342945098877,
+      "relative_l2_error": 0.51683217624157,
+      "max_absolute_error": 8.9365234375,
+      "effective_bits": 3,
+      "quantize_ms": 1.872708,
+      "dequantize_ms": 0.702042,
+      "quantize_samples_ms": [
+        1.873,
+        1.864541,
+        1.8755,
+        1.872708,
+        1.849083
+      ],
+      "dequantize_samples_ms": [
+        0.712209,
+        0.715625,
+        0.702042,
+        0.696917,
+        0.700083
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "blockwise_4bit",
+      "seed": 2,
+      "outlier_channels": [
+        104,
+        81,
+        92,
+        45
+      ],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 1180779,
+      "actual_stored_bytes": 2229427,
+      "metadata_bytes": 132203,
+      "logical_payload_bytes": 1048576,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.5521498942647183,
+      "actual_compression_ratio": 1.881337222523994,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28151965141296387,
+      "actual_byte_ratio": 0.5315368175506592,
+      "relative_l2_error": 0.23681408985020555,
+      "max_absolute_error": 4.2041015625,
+      "effective_bits": 4,
+      "quantize_ms": 3.610416,
+      "dequantize_ms": 0.71025,
+      "quantize_samples_ms": [
+        3.636875,
+        3.625958,
+        3.606875,
+        3.610416,
+        3.590084
+      ],
+      "dequantize_samples_ms": [
+        0.737167,
+        0.715333,
+        0.70825,
+        0.71025,
+        0.702334
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "flat_int8",
+      "seed": 2,
+      "outlier_channels": [
+        104,
+        81,
+        92,
+        45
+      ],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 2097792,
+      "actual_stored_bytes": 2097864,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 2097152,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.9993898346451888,
+      "actual_compression_ratio": 1.999321214339919,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.500152587890625,
+      "actual_byte_ratio": 0.5001697540283203,
+      "relative_l2_error": 0.05119852136741772,
+      "max_absolute_error": 0.328125,
+      "effective_bits": 8,
+      "quantize_ms": 1.936792,
+      "dequantize_ms": 0.677583,
+      "quantize_samples_ms": [
+        1.952334,
+        1.936375,
+        1.936792,
+        1.925916,
+        1.946708
+      ],
+      "dequantize_samples_ms": [
+        0.76,
+        0.677458,
+        0.671583,
+        0.677583,
+        0.686625
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "fp16",
+      "seed": 2,
+      "outlier_channels": [
+        104,
+        81,
+        92,
+        45
+      ],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 4194304,
+      "actual_stored_bytes": 4194376,
+      "metadata_bytes": 0,
+      "logical_payload_bytes": 4194304,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.0,
+      "actual_compression_ratio": 0.9999828341569759,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 1.0,
+      "actual_byte_ratio": 1.0000171661376953,
+      "relative_l2_error": 0.0,
+      "max_absolute_error": 0.0,
+      "effective_bits": 16,
+      "quantize_ms": 0.112708,
+      "dequantize_ms": 0.115291,
+      "quantize_samples_ms": [
+        0.113542,
+        0.112542,
+        0.112708,
+        0.115375,
+        0.112625
+      ],
+      "dequantize_samples_ms": [
+        0.112834,
+        0.127625,
+        0.115291,
+        0.126958,
+        0.112208
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "flat_4bit",
+      "seed": 2,
+      "outlier_channels": [
+        104,
+        81,
+        92,
+        45
+      ],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 1049216,
+      "actual_stored_bytes": 2097864,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 1048576,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.9975600829571794,
+      "actual_compression_ratio": 1.999321214339919,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.250152587890625,
+      "actual_byte_ratio": 0.5001697540283203,
+      "relative_l2_error": 0.9215969731681225,
+      "max_absolute_error": 5.53125,
+      "effective_bits": 4,
+      "quantize_ms": 1.601667,
+      "dequantize_ms": 0.695708,
+      "quantize_samples_ms": [
+        1.587541,
+        1.585375,
+        1.605667,
+        1.62625,
+        1.601667
+      ],
+      "dequantize_samples_ms": [
+        0.71925,
+        0.704333,
+        0.695708,
+        0.686167,
+        0.685458
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "upstream_adaptive",
+      "seed": 2,
+      "outlier_channels": [
+        104,
+        81,
+        92,
+        45
+      ],
+      "original_bytes": 4194304,
+      "logical_packed_bytes": 921141,
+      "actual_stored_bytes": 2231933,
+      "metadata_bytes": 134709,
+      "logical_payload_bytes": 786432,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 4.5533789072465565,
+      "actual_compression_ratio": 1.8792248692053033,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.21961712837219238,
+      "actual_byte_ratio": 0.5321342945098877,
+      "relative_l2_error": 0.5149329102001412,
+      "max_absolute_error": 9.0419921875,
+      "effective_bits": 3,
+      "quantize_ms": 1.8535,
+      "dequantize_ms": 0.699875,
+      "quantize_samples_ms": [
+        1.875167,
+        1.863709,
+        1.8535,
+        1.8515,
+        1.852958
+      ],
+      "dequantize_samples_ms": [
+        0.709625,
+        0.699875,
+        0.704875,
+        0.697041,
+        0.697833
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "fp16",
+      "seed": 0,
+      "outlier_channels": [
+        103,
+        121,
+        88,
+        116
+      ],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 16777216,
+      "actual_stored_bytes": 16777288,
+      "metadata_bytes": 0,
+      "logical_payload_bytes": 16777216,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.0,
+      "actual_compression_ratio": 0.9999957084839933,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 1.0,
+      "actual_byte_ratio": 1.0000042915344238,
+      "relative_l2_error": 0.0,
+      "max_absolute_error": 0.0,
+      "effective_bits": 16,
+      "quantize_ms": 0.518792,
+      "dequantize_ms": 0.574167,
+      "quantize_samples_ms": [
+        0.529542,
+        0.522834,
+        0.518792,
+        0.516083,
+        0.513
+      ],
+      "dequantize_samples_ms": [
+        0.574167,
+        0.576583,
+        0.554125,
+        0.576916,
+        0.551667
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "flat_int8",
+      "seed": 0,
+      "outlier_channels": [
+        103,
+        121,
+        88,
+        116
+      ],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 8389248,
+      "actual_stored_bytes": 8389320,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 8388608,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.999847423750019,
+      "actual_compression_ratio": 1.999830260378672,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.5000381469726562,
+      "actual_byte_ratio": 0.5000424385070801,
+      "relative_l2_error": 0.0544775354370784,
+      "max_absolute_error": 0.375,
+      "effective_bits": 8,
+      "quantize_ms": 8.268958,
+      "dequantize_ms": 3.230917,
+      "quantize_samples_ms": [
+        8.268958,
+        8.304542,
+        8.319916,
+        8.265,
+        8.2405
+      ],
+      "dequantize_samples_ms": [
+        3.360375,
+        3.300417,
+        3.212416,
+        3.230917,
+        3.17125
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "blockwise_4bit",
+      "seed": 0,
+      "outlier_channels": [
+        103,
+        121,
+        88,
+        116
+      ],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 4719723,
+      "actual_stored_bytes": 8914099,
+      "metadata_bytes": 525419,
+      "logical_payload_bytes": 4194304,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.55470352815197,
+      "actual_compression_ratio": 1.882098908706309,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28131741285324097,
+      "actual_byte_ratio": 0.5313217043876648,
+      "relative_l2_error": 0.23689352296463387,
+      "max_absolute_error": 4.20703125,
+      "effective_bits": 4,
+      "quantize_ms": 15.270292,
+      "dequantize_ms": 3.31075,
+      "quantize_samples_ms": [
+        15.326084,
+        15.319875,
+        15.270292,
+        15.263541,
+        15.145625
+      ],
+      "dequantize_samples_ms": [
+        3.360542,
+        3.352667,
+        3.307792,
+        3.31075,
+        3.287
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "flat_4bit",
+      "seed": 0,
+      "outlier_channels": [
+        103,
+        121,
+        88,
+        116
+      ],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 4194944,
+      "actual_stored_bytes": 8389320,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 4194304,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.999389741555549,
+      "actual_compression_ratio": 1.999830260378672,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.25003814697265625,
+      "actual_byte_ratio": 0.5000424385070801,
+      "relative_l2_error": 1.260564545618709,
+      "max_absolute_error": 5.875,
+      "effective_bits": 4,
+      "quantize_ms": 6.866833,
+      "dequantize_ms": 3.238542,
+      "quantize_samples_ms": [
+        6.793166,
+        6.998709,
+        6.861084,
+        6.899584,
+        6.866833
+      ],
+      "dequantize_samples_ms": [
+        3.381083,
+        3.238542,
+        3.298083,
+        3.21075,
+        3.158
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "upstream_adaptive",
+      "seed": 0,
+      "outlier_channels": [
+        103,
+        121,
+        88,
+        116
+      ],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 2631221,
+      "actual_stored_bytes": 8922749,
+      "metadata_bytes": 534069,
+      "logical_payload_bytes": 2097152,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 6.37620937199878,
+      "actual_compression_ratio": 1.880274341461359,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.1568329930305481,
+      "actual_byte_ratio": 0.5318372845649719,
+      "relative_l2_error": 1.1814909932437703,
+      "max_absolute_error": 19.77783203125,
+      "effective_bits": 2,
+      "quantize_ms": 8.285459,
+      "dequantize_ms": 3.197292,
+      "quantize_samples_ms": [
+        8.285459,
+        8.310084,
+        8.328667,
+        8.207291,
+        8.154917
+      ],
+      "dequantize_samples_ms": [
+        3.25575,
+        3.36075,
+        3.190583,
+        3.197292,
+        3.187542
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "flat_int8",
+      "seed": 1,
+      "outlier_channels": [
+        37,
+        42,
+        47,
+        103
+      ],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 8389248,
+      "actual_stored_bytes": 8389320,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 8388608,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.999847423750019,
+      "actual_compression_ratio": 1.999830260378672,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.5000381469726562,
+      "actual_byte_ratio": 0.5000424385070801,
+      "relative_l2_error": 0.05535131397784819,
+      "max_absolute_error": 0.375,
+      "effective_bits": 8,
+      "quantize_ms": 8.324917,
+      "dequantize_ms": 3.240208,
+      "quantize_samples_ms": [
+        8.232167,
+        8.331459,
+        8.38275,
+        8.324917,
+        8.290292
+      ],
+      "dequantize_samples_ms": [
+        3.360792,
+        3.338792,
+        3.240208,
+        3.204833,
+        3.201375
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "blockwise_4bit",
+      "seed": 1,
+      "outlier_channels": [
+        37,
+        42,
+        47,
+        103
+      ],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 4719723,
+      "actual_stored_bytes": 8914099,
+      "metadata_bytes": 525419,
+      "logical_payload_bytes": 4194304,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.55470352815197,
+      "actual_compression_ratio": 1.882098908706309,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28131741285324097,
+      "actual_byte_ratio": 0.5313217043876648,
+      "relative_l2_error": 0.2363537707382664,
+      "max_absolute_error": 4.2744140625,
+      "effective_bits": 4,
+      "quantize_ms": 14.640458,
+      "dequantize_ms": 3.301167,
+      "quantize_samples_ms": [
+        14.640458,
+        15.071667,
+        14.676792,
+        14.6175,
+        14.638541
+      ],
+      "dequantize_samples_ms": [
+        3.406042,
+        3.338458,
+        3.292958,
+        3.284125,
+        3.301167
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "flat_4bit",
+      "seed": 1,
+      "outlier_channels": [
+        37,
+        42,
+        47,
+        103
+      ],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 4194944,
+      "actual_stored_bytes": 8389320,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 4194304,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.999389741555549,
+      "actual_compression_ratio": 1.999830260378672,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.25003814697265625,
+      "actual_byte_ratio": 0.5000424385070801,
+      "relative_l2_error": 1.36584831426279,
+      "max_absolute_error": 5.97265625,
+      "effective_bits": 4,
+      "quantize_ms": 6.94675,
+      "dequantize_ms": 3.206875,
+      "quantize_samples_ms": [
+        6.894209,
+        6.94675,
+        6.9915,
+        7.059542,
+        6.907583
+      ],
+      "dequantize_samples_ms": [
+        3.336042,
+        3.270958,
+        3.206875,
+        3.181667,
+        3.15225
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "upstream_adaptive",
+      "seed": 1,
+      "outlier_channels": [
+        37,
+        42,
+        47,
+        103
+      ],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 2631221,
+      "actual_stored_bytes": 8922749,
+      "metadata_bytes": 534069,
+      "logical_payload_bytes": 2097152,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 6.37620937199878,
+      "actual_compression_ratio": 1.880274341461359,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.1568329930305481,
+      "actual_byte_ratio": 0.5318372845649719,
+      "relative_l2_error": 1.1790764293240616,
+      "max_absolute_error": 19.88134765625,
+      "effective_bits": 2,
+      "quantize_ms": 8.181792,
+      "dequantize_ms": 3.181458,
+      "quantize_samples_ms": [
+        8.296375,
+        8.163541,
+        8.181792,
+        8.153625,
+        8.197
+      ],
+      "dequantize_samples_ms": [
+        3.194125,
+        3.172792,
+        3.170583,
+        3.181458,
+        3.193333
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "fp16",
+      "seed": 1,
+      "outlier_channels": [
+        37,
+        42,
+        47,
+        103
+      ],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 16777216,
+      "actual_stored_bytes": 16777288,
+      "metadata_bytes": 0,
+      "logical_payload_bytes": 16777216,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.0,
+      "actual_compression_ratio": 0.9999957084839933,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 1.0,
+      "actual_byte_ratio": 1.0000042915344238,
+      "relative_l2_error": 0.0,
+      "max_absolute_error": 0.0,
+      "effective_bits": 16,
+      "quantize_ms": 0.522792,
+      "dequantize_ms": 0.554875,
+      "quantize_samples_ms": [
+        0.522792,
+        0.530709,
+        0.514833,
+        0.523667,
+        0.512125
+      ],
+      "dequantize_samples_ms": [
+        0.575208,
+        0.573625,
+        0.554875,
+        0.550542,
+        0.53775
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "blockwise_4bit",
+      "seed": 2,
+      "outlier_channels": [
+        127,
+        31,
+        48,
+        71
+      ],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 4719723,
+      "actual_stored_bytes": 8914099,
+      "metadata_bytes": 525419,
+      "logical_payload_bytes": 4194304,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.55470352815197,
+      "actual_compression_ratio": 1.882098908706309,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.28131741285324097,
+      "actual_byte_ratio": 0.5313217043876648,
+      "relative_l2_error": 0.23653832877990946,
+      "max_absolute_error": 4.85546875,
+      "effective_bits": 4,
+      "quantize_ms": 14.74525,
+      "dequantize_ms": 3.28875,
+      "quantize_samples_ms": [
+        14.74525,
+        14.788917,
+        14.70875,
+        14.774,
+        14.35525
+      ],
+      "dequantize_samples_ms": [
+        3.336542,
+        3.28875,
+        3.317333,
+        3.272542,
+        3.285417
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "flat_4bit",
+      "seed": 2,
+      "outlier_channels": [
+        127,
+        31,
+        48,
+        71
+      ],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 4194944,
+      "actual_stored_bytes": 8389320,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 4194304,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 3.999389741555549,
+      "actual_compression_ratio": 1.999830260378672,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.25003814697265625,
+      "actual_byte_ratio": 0.5000424385070801,
+      "relative_l2_error": 1.2987801677546256,
+      "max_absolute_error": 6.171875,
+      "effective_bits": 4,
+      "quantize_ms": 6.95625,
+      "dequantize_ms": 3.197292,
+      "quantize_samples_ms": [
+        6.85725,
+        6.945,
+        6.95675,
+        7.026333,
+        6.95625
+      ],
+      "dequantize_samples_ms": [
+        3.302792,
+        3.257792,
+        3.193334,
+        3.197292,
+        3.148041
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "upstream_adaptive",
+      "seed": 2,
+      "outlier_channels": [
+        127,
+        31,
+        48,
+        71
+      ],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 2631221,
+      "actual_stored_bytes": 8922749,
+      "metadata_bytes": 534069,
+      "logical_payload_bytes": 2097152,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 6.37620937199878,
+      "actual_compression_ratio": 1.880274341461359,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.1568329930305481,
+      "actual_byte_ratio": 0.5318372845649719,
+      "relative_l2_error": 1.176832149865971,
+      "max_absolute_error": 22.34765625,
+      "effective_bits": 2,
+      "quantize_ms": 8.155,
+      "dequantize_ms": 3.172958,
+      "quantize_samples_ms": [
+        8.216958,
+        8.16525,
+        8.140167,
+        8.155,
+        8.153542
+      ],
+      "dequantize_samples_ms": [
+        3.165709,
+        3.222166,
+        3.172125,
+        3.172958,
+        3.183041
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "flat_int8",
+      "seed": 2,
+      "outlier_channels": [
+        127,
+        31,
+        48,
+        71
+      ],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 8389248,
+      "actual_stored_bytes": 8389320,
+      "metadata_bytes": 640,
+      "logical_payload_bytes": 8388608,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.999847423750019,
+      "actual_compression_ratio": 1.999830260378672,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 0.5000381469726562,
+      "actual_byte_ratio": 0.5000424385070801,
+      "relative_l2_error": 0.05707609632171413,
+      "max_absolute_error": 0.375,
+      "effective_bits": 8,
+      "quantize_ms": 8.413625,
+      "dequantize_ms": 3.385083,
+      "quantize_samples_ms": [
+        8.381958,
+        8.413625,
+        8.498542,
+        8.481875,
+        8.380208
+      ],
+      "dequantize_samples_ms": [
+        3.423167,
+        3.462792,
+        3.266375,
+        3.232333,
+        3.385083
+      ]
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "fp16",
+      "seed": 2,
+      "outlier_channels": [
+        127,
+        31,
+        48,
+        71
+      ],
+      "original_bytes": 16777216,
+      "logical_packed_bytes": 16777216,
+      "actual_stored_bytes": 16777288,
+      "metadata_bytes": 0,
+      "logical_payload_bytes": 16777216,
+      "original_ratio": 1.0,
+      "logical_compression_ratio": 1.0,
+      "actual_compression_ratio": 0.9999957084839933,
+      "original_byte_ratio": 1.0,
+      "logical_byte_ratio": 1.0,
+      "actual_byte_ratio": 1.0000042915344238,
+      "relative_l2_error": 0.0,
+      "max_absolute_error": 0.0,
+      "effective_bits": 16,
+      "quantize_ms": 0.523167,
+      "dequantize_ms": 0.555458,
+      "quantize_samples_ms": [
+        0.53225,
+        0.5205,
+        0.526083,
+        0.518375,
+        0.523167
+      ],
+      "dequantize_samples_ms": [
+        0.595167,
+        0.574709,
+        0.545625,
+        0.555458,
+        0.544166
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "fp16",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 1048576,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 1048576,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 1048648,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 0,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 1048576,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 0.9999313401637155,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 1.0000686645507812,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "max_absolute_error": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "effective_bits": {
+          "mean": 16,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 0.028417,
+          "std": 0.00021650635094610986
+        },
+        "dequantize_ms": {
+          "mean": 0.028528,
+          "std": 2.4248711305964496e-05
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "flat_int8",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 1048576,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 524928,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 525000,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 640,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 524288,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 1.9975615703486955,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.997287619047619,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.5006103515625,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5006790161132812,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.010727882476023177,
+          "std": 0.00047037479687987585
+        },
+        "max_absolute_error": {
+          "mean": 0.019215901692708332,
+          "std": 0.0005728315521362747
+        },
+        "effective_bits": {
+          "mean": 8,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 0.44522233333333333,
+          "std": 0.012823750400461369
+        },
+        "dequantize_ms": {
+          "mean": 0.17125033333333334,
+          "std": 0.004405731759121667
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "flat_4bit",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 1048576,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 262784,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 525000,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 640,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 262144,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 3.990258158792012,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.997287619047619,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.2506103515625,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5006790161132812,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.18235399391216442,
+          "std": 0.007937617085912394
+        },
+        "max_absolute_error": {
+          "mean": 0.3159993489583333,
+          "std": 0.014114481607706342
+        },
+        "effective_bits": {
+          "mean": 4,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 0.379986,
+          "std": 0.015176849771938842
+        },
+        "dequantize_ms": {
+          "mean": 0.16836133333333334,
+          "std": 0.0016843533873072216
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "blockwise_4bit",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 1048576,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 296043,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 558259,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 33899,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 262144,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 3.5419719432649988,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.878296632924861,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.28232860565185547,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5323972702026367,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.0996800224853854,
+          "std": 0.00010504209628876254
+        },
+        "max_absolute_error": {
+          "mean": 0.263427734375,
+          "std": 0.006229175206139196
+        },
+        "effective_bits": {
+          "mean": 4,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 0.850097,
+          "std": 0.0030866026631233305
+        },
+        "dequantize_ms": {
+          "mean": 0.175944,
+          "std": 0.0011041797860855767
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 512,
+      "method": "upstream_adaptive",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 1048576,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 297063.6666666667,
+          "std": 52.05125678918169
+        },
+        "actual_stored_bytes": {
+          "mean": 559279.6666666666,
+          "std": 52.05125678918169
+        },
+        "metadata_bytes": {
+          "mean": 34919.666666666664,
+          "std": 52.05125678918169
+        },
+        "logical_payload_bytes": {
+          "mean": 262144,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 3.5298023256354796,
+          "std": 0.0006184808282646473
+        },
+        "actual_compression_ratio": {
+          "mean": 1.8748688152825295,
+          "std": 0.0001744897736403945
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.28330198923746747,
+          "std": 4.963994673650903e-05
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5333706537882487,
+          "std": 4.963994673650903e-05
+        },
+        "relative_l2_error": {
+          "mean": 0.0996800224853854,
+          "std": 0.00010504209628876254
+        },
+        "max_absolute_error": {
+          "mean": 0.263427734375,
+          "std": 0.006229175206139196
+        },
+        "effective_bits": {
+          "mean": 4,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 0.466139,
+          "std": 0.005950314361443419
+        },
+        "dequantize_ms": {
+          "mean": 0.17118033333333332,
+          "std": 0.0026381899729423096
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "fp16",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 4194304,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 4194304,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 4194376,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 0,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 4194304,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 0.9999828341569759,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 1.0000171661376953,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "max_absolute_error": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "effective_bits": {
+          "mean": 16,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 0.11240266666666666,
+          "std": 0.00041115244536951706
+        },
+        "dequantize_ms": {
+          "mean": 0.11319466666666667,
+          "std": 0.0005210079973794393
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "flat_int8",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 4194304,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 2097792,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 2097864,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 640,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 2097152,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 1.9993898346451888,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.999321214339919,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.500152587890625,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5001697540283203,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.011174823713634999,
+          "std": 0.00019513048638548593
+        },
+        "max_absolute_error": {
+          "mean": 0.019571940104166668,
+          "std": 7.047732778193673e-05
+        },
+        "effective_bits": {
+          "mean": 8,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 1.926389,
+          "std": 0.022461995169619227
+        },
+        "dequantize_ms": {
+          "mean": 0.6749583333333333,
+          "std": 0.005018191938670066
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "flat_4bit",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 4194304,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 1049216,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 2097864,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 640,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 1048576,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 3.9975600829571794,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.999321214339919,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.250152587890625,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5001697540283203,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.19006361868628285,
+          "std": 0.0031900990150522416
+        },
+        "max_absolute_error": {
+          "mean": 0.3295491536458333,
+          "std": 0.005036540817432138
+        },
+        "effective_bits": {
+          "mean": 4,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 1.5671113333333333,
+          "std": 0.01235141487171951
+        },
+        "dequantize_ms": {
+          "mean": 0.6864166666666667,
+          "std": 0.002973293179848413
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "blockwise_4bit",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 4194304,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 1180779,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 2229427,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 132203,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 1048576,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 3.5521498942647183,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.881337222523994,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.28151965141296387,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5315368175506592,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.09979851482162806,
+          "std": 0.00011348030315549648
+        },
+        "max_absolute_error": {
+          "mean": 0.2711079915364583,
+          "std": 0.002944959465880225
+        },
+        "effective_bits": {
+          "mean": 4,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 3.4527776666666665,
+          "std": 0.010021182681367152
+        },
+        "dequantize_ms": {
+          "mean": 0.7192776666666667,
+          "std": 0.017602934707977868
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 2048,
+      "method": "upstream_adaptive",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 4194304,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 921141,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 2231933,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 134709,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 786432,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 4.5533789072465565,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.8792248692053033,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.21961712837219238,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5321342945098877,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.21402501701380575,
+          "std": 0.00019817247336635508
+        },
+        "max_absolute_error": {
+          "mean": 0.5791829427083334,
+          "std": 0.003784835922602046
+        },
+        "effective_bits": {
+          "mean": 3,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 1.8541943333333333,
+          "std": 0.004923113479631956
+        },
+        "dequantize_ms": {
+          "mean": 0.7008053333333334,
+          "std": 0.0032462164643371127
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "fp16",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 16777216,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 16777216,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 16777288,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 0,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 16777216,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 0.9999957084839933,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 1.0000042915344238,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "max_absolute_error": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "effective_bits": {
+          "mean": 16,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 0.5233193333333334,
+          "std": 0.0017725192053496535
+        },
+        "dequantize_ms": {
+          "mean": 0.5643333333333334,
+          "std": 0.022233608194203013
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "flat_int8",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 16777216,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 8389248,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 8389320,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 640,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 8388608,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 1.999847423750019,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.999830260378672,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.5000381469726562,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5000424385070801,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.011778327092853204,
+          "std": 0.00023131824283915582
+        },
+        "max_absolute_error": {
+          "mean": 0.02099609375,
+          "std": 0.0008457279333832408
+        },
+        "effective_bits": {
+          "mean": 8,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 8.403278,
+          "std": 0.07791167170584869
+        },
+        "dequantize_ms": {
+          "mean": 3.2868333333333335,
+          "std": 0.05101418648114792
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "flat_4bit",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 16777216,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 4194944,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 8389320,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 640,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 4194304,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 3.999389741555549,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.999830260378672,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.25003814697265625,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5000424385070801,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.20020730026151617,
+          "std": 0.0039229452451589346
+        },
+        "max_absolute_error": {
+          "mean": 0.34716796875,
+          "std": 0.006888054677571233
+        },
+        "effective_bits": {
+          "mean": 4,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 6.924333,
+          "std": 0.09434190022996113
+        },
+        "dequantize_ms": {
+          "mean": 3.2145276666666667,
+          "std": 0.027834664473158938
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "blockwise_4bit",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 16777216,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 4719723,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 8914099,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 525419,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 4194304,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 3.55470352815197,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.882098908706309,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.28131741285324097,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5313217043876648,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.0998019284035619,
+          "std": 1.3580284157586469e-05
+        },
+        "max_absolute_error": {
+          "mean": 0.2847493489583333,
+          "std": 0.004761263826923852
+        },
+        "effective_bits": {
+          "mean": 4,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 14.502722333333333,
+          "std": 0.13996428851794077
+        },
+        "dequantize_ms": {
+          "mean": 3.298319666666667,
+          "std": 0.0034743771144383627
+        }
+      }
+    },
+    {
+      "distribution": "gaussian",
+      "seq_len": 8192,
+      "method": "upstream_adaptive",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 16777216,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 2631221,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 8922749,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 534069,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 2097152,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 6.37620937199878,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.880274341461359,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.1568329930305481,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5318372845649719,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.5006402334958168,
+          "std": 0.0001428683849483236
+        },
+        "max_absolute_error": {
+          "mean": 1.4293416341145833,
+          "std": 0.030984485698482327
+        },
+        "effective_bits": {
+          "mean": 2,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 8.200541666666666,
+          "std": 0.07457486907352467
+        },
+        "dequantize_ms": {
+          "mean": 3.196791666666667,
+          "std": 0.022011767065216178
+        }
+      }
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "fp16",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 1048576,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 1048576,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 1048648,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 0,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 1048576,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 0.9999313401637155,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 1.0000686645507812,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "max_absolute_error": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "effective_bits": {
+          "mean": 16,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 0.028694,
+          "std": 8.646964785403007e-05
+        },
+        "dequantize_ms": {
+          "mean": 0.028611,
+          "std": 2.4248711305964496e-05
+        }
+      }
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "flat_int8",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 1048576,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 524928,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 525000,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 640,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 524288,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 1.9975615703486955,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.997287619047619,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.5006103515625,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5006790161132812,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.04902378514799155,
+          "std": 0.0025581773528224484
+        },
+        "max_absolute_error": {
+          "mean": 0.3151041666666667,
+          "std": 0.01626301562082916
+        },
+        "effective_bits": {
+          "mean": 8,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 0.45977766666666664,
+          "std": 0.0031188012654437087
+        },
+        "dequantize_ms": {
+          "mean": 0.170125,
+          "std": 0.0006670000000000009
+        }
+      }
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "flat_4bit",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 1048576,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 262784,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 525000,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 640,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 262144,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 3.990258158792012,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.997287619047619,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.2506103515625,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5006790161132812,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.7747513074074703,
+          "std": 0.2525520682304233
+        },
+        "max_absolute_error": {
+          "mean": 5.302083333333333,
+          "std": 0.2620780338626901
+        },
+        "effective_bits": {
+          "mean": 4,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 0.39638866666666667,
+          "std": 0.002308424643200059
+        },
+        "dequantize_ms": {
+          "mean": 0.17048566666666667,
+          "std": 0.0005895424779719768
+        }
+      }
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "blockwise_4bit",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 1048576,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 296043,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 558259,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 33899,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 262144,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 3.5419719432649988,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.878296632924861,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.28232860565185547,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5323972702026367,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.2359504751827542,
+          "std": 0.001927250118127789
+        },
+        "max_absolute_error": {
+          "mean": 3.8406575520833335,
+          "std": 0.24559349602196184
+        },
+        "effective_bits": {
+          "mean": 4,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 0.8677779999999999,
+          "std": 0.06089132091685974
+        },
+        "dequantize_ms": {
+          "mean": 0.17540266666666665,
+          "std": 0.0001969678484761828
+        }
+      }
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 512,
+      "method": "upstream_adaptive",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 1048576,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 297013,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 559229,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 34869,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 262144,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 3.5304043930737037,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.8750386693107832,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.28325366973876953,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5333223342895508,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.2359504751827542,
+          "std": 0.001927250118127789
+        },
+        "max_absolute_error": {
+          "mean": 3.8406575520833335,
+          "std": 0.24559349602196184
+        },
+        "effective_bits": {
+          "mean": 4,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 0.464778,
+          "std": 0.00029600000000001695
+        },
+        "dequantize_ms": {
+          "mean": 0.17054133333333332,
+          "std": 8.350049900050522e-05
+        }
+      }
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "fp16",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 4194304,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 4194304,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 4194376,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 0,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 4194304,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 0.9999828341569759,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 1.0000171661376953,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "max_absolute_error": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "effective_bits": {
+          "mean": 16,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 0.1125,
+          "std": 0.00020799999999999985
+        },
+        "dequantize_ms": {
+          "mean": 0.11384666666666667,
+          "std": 0.0012945255244039555
+        }
+      }
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "flat_int8",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 4194304,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 2097792,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 2097864,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 640,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 2097152,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 1.9993898346451888,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.999321214339919,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.500152587890625,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5001697540283203,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.05385510488050533,
+          "std": 0.0039232631583551655
+        },
+        "max_absolute_error": {
+          "mean": 0.3489583333333333,
+          "std": 0.023867581744561668
+        },
+        "effective_bits": {
+          "mean": 8,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 1.9319306666666667,
+          "std": 0.007955307745985327
+        },
+        "dequantize_ms": {
+          "mean": 0.6770833333333334,
+          "std": 0.0016821118670686996
+        }
+      }
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "flat_4bit",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 4194304,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 1049216,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 2097864,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 640,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 1048576,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 3.9975600829571794,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.999321214339919,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.250152587890625,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5001697540283203,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.8596784855774801,
+          "std": 0.45077604233264135
+        },
+        "max_absolute_error": {
+          "mean": 5.817708333333333,
+          "std": 0.41760961011252284
+        },
+        "effective_bits": {
+          "mean": 4,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 1.5902226666666666,
+          "std": 0.009913276266367895
+        },
+        "dequantize_ms": {
+          "mean": 0.690375,
+          "std": 0.004763547942447939
+        }
+      }
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "blockwise_4bit",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 4194304,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 1180779,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 2229427,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 132203,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 1048576,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 3.5521498942647183,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.881337222523994,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.28151965141296387,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5315368175506592,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.2366084417443117,
+          "std": 0.00025104645433315665
+        },
+        "max_absolute_error": {
+          "mean": 4.3271484375,
+          "std": 0.13689650832544714
+        },
+        "effective_bits": {
+          "mean": 4,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 3.519277333333333,
+          "std": 0.27994020845590106
+        },
+        "dequantize_ms": {
+          "mean": 0.714125,
+          "std": 0.004744932981613087
+        }
+      }
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 2048,
+      "method": "upstream_adaptive",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 4194304,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 921141,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 2231933,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 134709,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 786432,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 4.5533789072465565,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.8792248692053033,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.21961712837219238,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5321342945098877,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.5156471056144885,
+          "std": 0.0010334870456405435
+        },
+        "max_absolute_error": {
+          "mean": 8.810546875,
+          "std": 0.3139963564327257
+        },
+        "effective_bits": {
+          "mean": 3,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 1.8635553333333332,
+          "std": 0.009635762623338871
+        },
+        "dequantize_ms": {
+          "mean": 0.70525,
+          "std": 0.007511650218161128
+        }
+      }
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "fp16",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 16777216,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 16777216,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 16777288,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 0,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 16777216,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 0.9999957084839933,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 1.0000042915344238,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "max_absolute_error": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "effective_bits": {
+          "mean": 16,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 0.5215836666666667,
+          "std": 0.0024249140878252503
+        },
+        "dequantize_ms": {
+          "mean": 0.5615,
+          "std": 0.010973816063703623
+        }
+      }
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "flat_int8",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 16777216,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 8389248,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 8389320,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 640,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 8388608,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 1.999847423750019,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.999830260378672,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.5000381469726562,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5000424385070801,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.055634981912213576,
+          "std": 0.001322301134586991
+        },
+        "max_absolute_error": {
+          "mean": 0.375,
+          "std": 0.0
+        },
+        "effective_bits": {
+          "mean": 8,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 8.335833333333333,
+          "std": 0.07294868040159017
+        },
+        "dequantize_ms": {
+          "mean": 3.2854026666666667,
+          "std": 0.08645060618835086
+        }
+      }
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "flat_4bit",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 16777216,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 4194944,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 8389320,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 640,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 4194304,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 3.999389741555549,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.999830260378672,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.25003814697265625,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5000424385070801,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 1.3083976758787081,
+          "std": 0.05329671971015376
+        },
+        "max_absolute_error": {
+          "mean": 6.006510416666667,
+          "std": 0.15130522085100315
+        },
+        "effective_bits": {
+          "mean": 4,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 6.923277666666666,
+          "std": 0.04911275594316955
+        },
+        "dequantize_ms": {
+          "mean": 3.2142363333333335,
+          "std": 0.02158778697164967
+        }
+      }
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "blockwise_4bit",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 16777216,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 4719723,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 8914099,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 525419,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 4194304,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 3.55470352815197,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.882098908706309,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.28131741285324097,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5313217043876648,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 0.2365952074942699,
+          "std": 0.0002743346634634967
+        },
+        "max_absolute_error": {
+          "mean": 4.445638020833333,
+          "std": 0.3565193273611738
+        },
+        "effective_bits": {
+          "mean": 4,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 14.885333333333334,
+          "std": 0.3374762541236538
+        },
+        "dequantize_ms": {
+          "mean": 3.300222333333333,
+          "std": 0.011030380606911803
+        }
+      }
+    },
+    {
+      "distribution": "channel_outliers",
+      "seq_len": 8192,
+      "method": "upstream_adaptive",
+      "seed_count": 3,
+      "metrics": {
+        "original_bytes": {
+          "mean": 16777216,
+          "std": 0.0
+        },
+        "logical_packed_bytes": {
+          "mean": 2631221,
+          "std": 0.0
+        },
+        "actual_stored_bytes": {
+          "mean": 8922749,
+          "std": 0.0
+        },
+        "metadata_bytes": {
+          "mean": 534069,
+          "std": 0.0
+        },
+        "logical_payload_bytes": {
+          "mean": 2097152,
+          "std": 0.0
+        },
+        "original_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_compression_ratio": {
+          "mean": 6.37620937199878,
+          "std": 0.0
+        },
+        "actual_compression_ratio": {
+          "mean": 1.880274341461359,
+          "std": 0.0
+        },
+        "original_byte_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "logical_byte_ratio": {
+          "mean": 0.1568329930305481,
+          "std": 0.0
+        },
+        "actual_byte_ratio": {
+          "mean": 0.5318372845649719,
+          "std": 0.0
+        },
+        "relative_l2_error": {
+          "mean": 1.1791331908112677,
+          "std": 0.002329940300638249
+        },
+        "max_absolute_error": {
+          "mean": 20.6689453125,
+          "std": 1.454727355869952
+        },
+        "effective_bits": {
+          "mean": 2,
+          "std": 0.0
+        },
+        "quantize_ms": {
+          "mean": 8.207417,
+          "std": 0.06890114758841102
+        },
+        "dequantize_ms": {
+          "mean": 3.1839026666666665,
+          "std": 0.01234982531590362
+        }
+      }
+    }
+  ]
+}

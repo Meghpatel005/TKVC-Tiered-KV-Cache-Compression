@@ -1,0 +1,98 @@
+======================================================================
+TieredKVCompressor Benchmark Suite
+======================================================================
+
+📊 Model Configurations:
+----------------------------------------------------------------------
+
+Llama-3-8B:
+  Hidden size: 4096
+  Layers: 32
+  Attention heads: 32
+  Max sequence: 8192
+  Original KV memory: 4.00 GB
+  Compressed KV memory (4-bit): 1.00 GB
+  Theoretical ratio: 4.0x
+
+Llama-3-70B:
+  Hidden size: 8192
+  Layers: 80
+  Attention heads: 64
+  Max sequence: 8192
+  Original KV memory: 20.00 GB
+  Compressed KV memory (4-bit): 5.00 GB
+  Theoretical ratio: 4.0x
+
+Mistral-7B:
+  Hidden size: 4096
+  Layers: 32
+  Attention heads: 32
+  Max sequence: 32768
+  Original KV memory: 16.00 GB
+  Compressed KV memory (4-bit): 4.00 GB
+  Theoretical ratio: 4.0x
+
+Phi-3-mini:
+  Hidden size: 3072
+  Layers: 32
+  Attention heads: 32
+  Max sequence: 4096
+  Original KV memory: 1.50 GB
+  Compressed KV memory (4-bit): 0.38 GB
+  Theoretical ratio: 4.0x
+
+======================================================================
+⏱️  Latency Benchmark
+----------------------------------------------------------------------
+
+Shape (1, 32, 512, 128):
+  Quantization: 1.156 ms (±0.084)
+  Dequantization: 0.482 ms (±0.056)
+  Total overhead: 1.637 ms
+
+Shape (1, 32, 2048, 128):
+  Quantization: 5.806 ms (±0.378)
+  Dequantization: 2.430 ms (±0.123)
+  Total overhead: 8.236 ms
+
+Shape (1, 32, 4096, 128):
+  Quantization: 11.761 ms (±0.474)
+  Dequantization: 5.063 ms (±0.308)
+  Total overhead: 16.824 ms
+
+======================================================================
+🎯 Tensor Reconstruction Error
+----------------------------------------------------------------------
+
+2-bit quantization:
+  MSE: 0.250244
+  MAE: 0.427734
+  Relative error: 53.61%
+
+3-bit quantization:
+  MSE: 0.045685
+  MAE: 0.182495
+  Relative error: 22.87%
+
+4-bit quantization:
+  MSE: 0.009933
+  MAE: 0.085083
+  Relative error: 10.66%
+
+8-bit quantization:
+  MSE: 0.000034
+  MAE: 0.005005
+  Relative error: 0.63%
+
+======================================================================
+📋 Summary
+----------------------------------------------------------------------
+
+Theoretical memory estimates by model configuration:
+  Llama-3-8B: 4.0GB → 1.0GB (4.0x)
+  Llama-3-70B: 20.0GB → 5.0GB (4.0x)
+  Mistral-7B: 16.0GB → 4.0GB (4.0x)
+  Phi-3-mini: 1.5GB → 0.4GB (4.0x)
+
+✅ Benchmark complete!
+======================================================================
